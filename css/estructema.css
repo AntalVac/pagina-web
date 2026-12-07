@@ -285,3 +285,30 @@
     }
 
 }
+
+/* =========================================================
+   TEMA 1: NAVEGACIÓN POR PANTALLAS
+   ========================================================= */
+.contenido.modo-pantallas { overflow: hidden; }
+.tema-con-pantallas { display: flex; flex-direction: column; min-height: 0; }
+.tema-con-pantallas > .tema-header { flex: 0 0 auto; margin-bottom: 14px; padding: 20px 24px; }
+.tema-con-pantallas > .tema-header h1 { font-size: clamp(19px, 2vw, 26px); }
+.pantalla-paginada { min-height: 0; height: calc(100vh - 285px); max-height: calc(100vh - 285px); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; padding: 2px 3px 18px; scrollbar-gutter: stable; }
+.pantalla-paginada[hidden] { display: none !important; }
+.pantalla-paginada > section.apartado,
+.pantalla-paginada > .apartado { margin-bottom: 0; }
+.pantalla-paginada h2 { scroll-margin-top: 10px; }
+.navegacion-pantallas { position: sticky; bottom: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin-top: 10px; padding: 12px 14px; background: rgba(255,255,255,.97); border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 -4px 18px rgba(15,23,42,.08); }
+.navegacion-pantallas button { border: 0; border-radius: 8px; padding: 11px 16px; font: inherit; font-weight: 700; cursor: pointer; background: #2563eb; color: #fff; }
+.navegacion-pantallas button:first-child { justify-self: start; }
+.navegacion-pantallas button:last-child { justify-self: end; }
+.navegacion-pantallas button:disabled { opacity: .4; cursor: not-allowed; }
+.contador-pantallas { color: #334155; font-size: 13px; font-weight: 700; white-space: nowrap; }
+@media (max-width: 700px) {
+  .contenido.modo-pantallas { padding: 12px; }
+  .tema-con-pantallas > .tema-header { padding: 16px; border-radius: 10px; }
+  .pantalla-paginada { height: calc(100vh - 250px); max-height: calc(100vh - 250px); padding: 0 1px 12px; }
+  .navegacion-pantallas { gap: 6px; padding: 8px; }
+  .navegacion-pantallas button { padding: 10px 9px; font-size: 13px; }
+  .contador-pantallas { font-size: 11px; }
+}

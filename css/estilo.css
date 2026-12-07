@@ -142,26 +142,45 @@ hr {
 }
 
 .tema-header h1 {
+    text-align: center;
     margin: 0;
     font-size: 28px;
     line-height: 1.3;
     font-weight: 700;
 }
 
-
 /* ---------------------------------------------------------
-   APARTADOS
+   NUMERACIÓN JERÁRQUICA POR CAPÍTULOS
+   menu.js lee "CAPÍTULO N" y asigna --numero-capitulo.
    --------------------------------------------------------- */
 
 .apartado {
-    counter-reset: lista;
-    
+    /* Contadores base; se ajustan según exista o no un título CAPÍTULO N. */
+    counter-reset: tema subapartado lista;
+
     background: #ffffff;
     padding: 28px 30px;
     margin-bottom: 25px;
     border: 1px solid #e5e7eb;
     border-radius: 14px;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* Conserva el sistema anterior en apartados que no tengan un título CAPÍTULO N. */
+.apartado:not(.apartado-con-capitulo) {
+    counter-increment: tema;
+    counter-reset: lista subapartado;
+}
+
+/* En los capítulos numerados, el título principal inicia la secuencia 3.1, 3.2... */
+.apartado.apartado-con-capitulo {
+    counter-reset: tema subapartado;
+}
+
+/* EVITAR NUMERACIÓN AUTOMÁTICA EN LAS NOTAS */
+
+.apartado .nota h2::before {
+    content: none !important;
 }
 
 .apartado h2 {
@@ -172,6 +191,10 @@ hr {
     font-size: 21px;
 }
 
+.apartado h2.titulo-numerado::before {
+    content: counter(tema) " ";
+}
+
 .apartado p {
     color: #4b5563;
     font-size: 15px;
@@ -179,9 +202,46 @@ hr {
     margin-bottom: 12px;
 }
 
-
 /* ---------------------------------------------------------
-   LISTA DE TIPOS DE VEHÍCULOS
+   SUBAPARTADOS
+   --------------------------------------------------------- */
+
+.apartado > .subapartado {
+    counter-increment: subapartado;
+
+    margin: 18px 0 18px 20px;
+    padding: 16px 20px;
+
+    background: #f8fafc;
+    border-left: 4px solid #2563eb;
+    border-radius: 8px;
+}
+
+/* TÍTULO DEL SUBAPARTADO */
+
+.apartado .subapartado h3 {
+    margin: 0 0 12px 0;
+    color: #1f2937;
+    font-size: 17px;
+}
+
+/* NUMERACIÓN AUTOMÁTICA 1.1, 1.2, 2.1... */
+
+/* Capítulos con número explícito: 3.1.1, 3.1.2... */
+.apartado.apartado-con-capitulo > .subapartado > h3::before {
+    content: var(--numero-capitulo) "." counter(tema) "." counter(subapartado) " ";
+    color: #2563eb;
+    font-weight: bold;
+}
+
+/* Apartados sin rótulo de capítulo: se conserva la numeración anterior. */
+.apartado:not(.apartado-con-capitulo) .subapartado > h3::before {
+    content: counter(tema) "." counter(subapartado) " ";
+    color: #2563eb;
+    font-weight: bold;
+}
+/* ---------------------------------------------------------
+   TÍTULO PRINCIPAL DEL CAPÍTULO: 3.1, 3.2, etc.
    --------------------------------------------------------- */
 
 .apartado ol {
@@ -190,7 +250,45 @@ hr {
     margin: 20px 0;
 }
 
-.apartado ol > li {
+/* Numeración jerárquica en los apartados que contienen CAPÍTULO N. */
+.apartado.apartado-con-capitulo > ol > li {
+    counter-increment: tema;
+    position: relative;
+
+    padding: 14px 18px 15px 72px;
+    margin-bottom: 10px;
+
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 9px;
+
+    color: #374151;
+    font-weight: 600;
+}
+
+.apartado.apartado-con-capitulo > ol > li::before {
+    content: var(--numero-capitulo) "." counter(tema);
+
+    position: absolute;
+    left: 15px;
+    top: 14px;
+
+    display: block;
+    width: auto;
+    height: auto;
+
+    background: transparent;
+    color: #2563eb;
+    border-radius: 0;
+
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 700;
+    cursor: default;
+}
+
+/* Mantiene la numeración circular anterior en los apartados sin capítulo. */
+.apartado:not(.apartado-con-capitulo) ol > li {
     counter-increment: lista;
     position: relative;
 
@@ -205,15 +303,12 @@ hr {
     font-weight: 600;
 }
 
-
-/* Número de la lista */
-
-.apartado ol > li::before {
+.apartado:not(.apartado-con-capitulo) ol > li::before {
     content: counter(lista);
 
     position: absolute;
     left: 15px;
-    top: 10px;              /* ← alineado con la primera línea */
+    top: 10px;
 
     width: 28px;
     height: 28px;
@@ -224,7 +319,6 @@ hr {
 
     background: #2563eb;
     color: white;
-
     border-radius: 50%;
 
     font-size: 13px;
@@ -319,7 +413,7 @@ hr {
    --------------------------------------------------------- */
 
 .nota {
-    margin-top: 20px;
+    margin-top: 10px;
     padding: 18px 20px;
 
     background: #eff6ff;
@@ -491,6 +585,7 @@ hr {
 /* LLamada de importancia */
 .importante {
     display: flex;
+    justify-content: center;
     align-items: flex-start;
     gap: 10px;
 }
@@ -551,14 +646,24 @@ hr {
     position: relative !important;
     margin-bottom: 12px;
     padding-left: 20px !important;
+    font-weight: normal;
+
+    /* Altura uniforme de las líneas */
+    line-height: 1.6 !important;
+
+    font-weight: normal !important; /* TEXTO NORMAL */
 }
+
+/* ICONO ALINEADO CON LA PRIMERA LÍNEA */
 
 .lista-emoji li::before {
     content: "" !important;
 
     position: absolute !important;
     left: 0 !important;
-    top: 4px !important;
+
+    /* Centrado vertical respecto a la primera línea */
+    top: calc((1.6em - 12px) / 2) !important;
 
     width: 12px !important;
     height: 12px !important;
@@ -572,39 +677,116 @@ hr {
 
     border-radius: 0 !important;
 }
+/*-------------------------------------------
+             PARA RECORDAR
+-------------------------------------------*/
+
+.para_recordar {
+    
+    box-sizing: border-box;
+
+    /*margin: 12px 0;*/
+    margin-left: 25px;
+    padding: 9px 12px;
+
+    background-color: #eaf2fc;
+
+    /* Bordes discontinuos */
+    border: 1px dashed #9ca3af;
+
+    /* Línea lateral azul */
+    border-left: 2px solid #2563eb;
+
+    color: black;
+}
+
+/* TÍTULO */
+
+.para_recordar h3 {
+    display: block;
+
+    margin: 0 0 7px 0;
+
+    color: #2563eb;
+
+    font-size: 12px;
+    font-weight: bold !important;
+
+    text-align: left !important;
+}
+
+/* TEXTO */
+
+.para_recordar p {
+    margin: 0;
+
+    color: #334155;
+
+    font-size: 11px;
+    font-weight: normal;
+
+    line-height: 1.45;
+}
+.anotacion{
+    margin-left: 25px;
+    margin-right: 0 auto;
+}
 
 .lista-emoji .ejemplo {
     font-family: Arial, sans-serif;
     color: #ff0000;
     text-decoration: underline;
-    font-weight: bold;
+    font-weight: normal;
     margin: 15px 0 5px 0;
 }
+/*==============================================================
+
+                         LISTA EMOJI
+
+================================================================*/
 .lista2-emoji {
-    list-style: none !important; /* Fuerza a eliminar cualquier viñeta del sistema */
+    list-style: none !important;
     padding-left: 0 !important;
-    margin-left: 25px !important; /* ⬅️ Esto es lo que empuja TODO a la derecha */
-    margin-top: 15px; 
+    margin-left: 25px !important;
+    margin-top: 15px;
 }
 
+
 .lista2-emoji li {
-    display: flex !important;
-    align-items: flex-start !important; /* Mantiene la bola arriba en textos largos */
-    gap: 12px !important;               /* Separa el texto de la bola */
-    margin-bottom: 12px;     
+    display: block !important;
+    position: relative !important;
+    margin-bottom: 12px;
+    padding-left: 20px !important;
+    font-weight: normal;
+
+    /* Altura uniforme de las líneas */
+    line-height: 1.6 !important;
+
+    font-weight: normal !important; /* TEXTO NORMAL */
 }
+
+/* ICONO ALINEADO CON LA PRIMERA LÍNEA */
 
 .lista2-emoji li::before {
     content: "" !important;
-    display: inline-block !important;
+
+    position: absolute !important;
+    left: 0 !important;
+
+    /* Centrado vertical respecto a la primera línea */
+    top: calc((1.6em - 12px) / 2) !important;
+
     width: 12px !important;
     height: 12px !important;
-    background-image: url('/ico/flecha.svg') !important;
+
+    display: block !important;
+
+    background-image: url('/ico/bola2.png') !important;
     background-size: contain !important;
     background-repeat: no-repeat !important;
     background-position: center !important;
-    flex-shrink: 0 !important;
-    margin-top: 4px; /* Ajuste para que la bola quede centrada con la primera línea */
+
+    border-radius: 0 !important;
 }
 /*==============================================================
 
@@ -637,4 +819,73 @@ ICONO O IMAGEN QUE ACOMPAÑA AL ENLACE DE LA BATERIA DE PREGUNTAS
     object-fit: contain;
     vertical-align: -0.15em;
     margin-right: -7px; /* Margen negativo para absorber el espacio en blanco */
+}
+
+.tabla-temario {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+  font-size: 13.5px;
+  color: #1f2937;
+  border: 2px solid #1b3650; /* Borde exterior azul oscuro */
+}
+
+/* Encabezado */
+.tabla-temario thead tr {
+  background-color: #1b3650;
+  color: #ffffff;
+  text-align: left;
+}
+
+.tabla-temario th {
+  padding: 10px 12px;
+  font-weight: 700;
+  border-right: 1px dashed #64748b; /* Separador vertical discontinuo */
+}
+
+.tabla-temario th:last-child {
+  border-right: none;
+  text-align: center;
+}
+/*================================================================
+                TABLAS DE LOS ANEXOS
+=================================================================*/
+/* Celdas del cuerpo */
+.tabla-temario td {
+  padding: 10px 12px;
+  vertical-align: top;
+  line-height: 1.5;
+  border-top: 1px solid #cbd5e1;
+  border-right: 1px dashed #94a3b8; /* Separador vertical discontinuo */
+}
+
+.tabla-temario td:last-child {
+  border-right: none;
+  text-align: center;
+}
+
+/* Filas alternas (efecto cebra) */
+.tabla-temario tbody tr:nth-child(odd) {
+  background-color: #f1f5f9; /* Gris azulado muy claro */
+}
+
+.tabla-temario tbody tr:nth-child(even) {
+  background-color: #ffffff; /* Blanco */
+}
+
+/* Primera columna (Capítulos) */
+.tabla-temario td:first-child {
+  width: 30%;
+  font-weight: 700;
+  color: #1b3650;
+}
+
+/* Segunda columna (Códigos) */
+.tabla-temario td:nth-child(2) {
+  width: 55%;
+}
+
+/* Tercera columna (Total) */
+.tabla-temario td:last-child {
+  width: 30%;
 }

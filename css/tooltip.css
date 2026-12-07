@@ -62,3 +62,33 @@
     visibility: visible;
     transform: translateX(-50%) translateY(3px);
 }
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 600px) {
+    .tooltip-contenido {
+        position: fixed;
+        left: 16px;
+        right: 16px;
+        top: 15vh;
+
+        width: auto;
+        max-width: none;
+        max-height: 70vh;
+
+        transform: none;
+        padding: 16px;
+    }
+
+    .tooltip-articulo:hover .tooltip-contenido {
+        transform: none;
+    }
+}`
+/* Mostrar el tooltip por encima de la referencia */
+.tooltip-articulo.tooltip-arriba .tooltip-contenido {
+    top: auto;
+    bottom: calc(100% + 12px);
+}
+
+/* Mantener la referencia como punto de anclaje */
+.tooltip-articulo {
+    position: relative;
+}

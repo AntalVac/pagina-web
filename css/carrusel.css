@@ -1,0 +1,134 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+  background-color: #000000;
+}
+
+/* Carrusel a pantalla completa */
+.carrusel {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+/* Botón X para salir / volver al menú */
+.btn-cerrar {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    z-index: 99999;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    font-size: 32px;
+    line-height: 36px;
+    cursor: pointer;
+}
+
+.btn-cerrar:hover {
+    background: #c62828;
+}
+.carrusel-slides {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.carrusel-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100vw;
+  height: 100vh;
+  scroll-snap-align: start;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #000000;
+  /* Margen interior: 60px arriba/abajo (espacio para botones) y 90px a los lados (espacio para flechas) */
+  padding: 60px 90px;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Flechas laterales */
+.flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 26px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.3s, transform 0.2s;
+  user-select: none;
+}
+
+.flecha:hover {
+  background-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.prev {
+  left: 20px;
+}
+
+.next {
+  right: 20px;
+}
+
+/* Navegación con puntos */
+.carrusel-nav {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+}
+
+.carrusel-nav a {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.4);
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.carrusel-nav a:hover {
+  background-color: #ffffff;
+  transform: scale(1.2);
+}
+/* Ajuste opcional para pantallas pequeñas (móviles) */
+@media (max-width: 600px) {
+  .slide {
+    padding: 60px 20px;
+  }
+}
