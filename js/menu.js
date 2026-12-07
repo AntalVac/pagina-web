@@ -20,7 +20,7 @@ let origenPantallaProvisional = null;
    ========================================================= */
 
 const vistas = {
-    "en_construccion": "html_tte/en_construccion.html",
+
 /*================1.- ELEMENTOS DE DERECHO PRIVADO===========*/
     "DerechoPrivado": "html_tte/11DechoPrivado.html",
     "ContratoMercantil": "html_tte/12ContraMercantil.html",
@@ -29,7 +29,7 @@ const vistas = {
     "cmr": "html_tte/15cmr.html",
 
 /*====2. EL TRANSPORTISTA COMO EMPRESARIO MERCANTIL.==========*/
-    "empremercantil": "html_tte/en_construccion.html",
+    "empremercantil": "html_tte/21empremercantil.html",
     "obligaformal": "html_tte/22obligaformales.html",
     "empreindivi": "html_tte/23empreindivi.html",
     "seciemerc": "html_tte/24seciemerc.html",
@@ -94,7 +94,9 @@ const vistas = {
 /*===========8.- SEGURIDAD EN CARRETERA===================*/
     "permisocon":"html_tte/81permisocon.html",
     "circulavehículos":"html_tte/82circulavehículos.html",
-    "segurconduccion":"html_tte/83segurconduccion.html"
+    "segurconduccion":"html_tte/83segurconduccion.html",
+/*================IMAGEN EN CONSTRUCCION=====================*/    
+    "en_construccion": "html_tte/en_construccion.html",
 };
 
 
@@ -220,7 +222,7 @@ function cargarVista(nombreVista, opciones = {}) {
 
     // Detecta la pantalla provisional por el archivo de destino, no por
     // el nombre de la ruta del menú (p. ej. "empremercantil").
-    const esPantallaProvisional = archivo === "html_tte/en_construccion.html";
+    const esPantallaProvisional = archivo === "/html_tte/en_construccion.html";
 
     if (
         esPantallaProvisional &&
