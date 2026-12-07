@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="/css/menu.css" type="text/css">
     <link rel="stylesheet" href="/css/inicio.css" type="text/css">
     <link rel="stylesheet" href="/css/tooltip.css" type="text/css">
+    <link rel="stylesheet" href="/css/estructema.css" type="text/css">
     
 </head>
 <body>
@@ -26,6 +27,8 @@
             <li><a href="/html/formacion.html">Formación</a></li>
             <li><a href="#especialidades">Especialidades</a></li>
             <li><a href="aula/examen.html">Aula Virtual</a></li>
+            <li><a href="/carrusel/carrusel.html">Galeria de imágenes</a></li>
+            <li><a href="#audio">Audios</a></li>
             <li><a href="#contacto">Contacto</a></li>
         </ul>
     </nav>
@@ -75,7 +78,9 @@
             <button
                 type="button"
                 class="menu-item menu-toggle"
-                id="btnManiobras">
+                id="btnDerechoPrivado"
+                aria-controls="submenuDerechoPrivado"
+                aria-expanded="false">
 
                 <span class="menu-icon">⚖️</span>
 
@@ -94,7 +99,7 @@
 
             <div
                 class="submenu"
-                id="submenuManiobras">
+                id="submenuDerechoPrivado">
 
                 <a
                     href="#DerechoPrivado"
@@ -113,21 +118,10 @@
                     data-vista="ContratoMercantil"
                     title=" El contrato mercantil de transporte terrestre de mercancías">
 
-                    Contrato mercanctil
-
-                </a>
-
-
-                <a
-                    href="#condic_general"
-                    class="submenu-item"
-                    data-vista="condic_general"
-                    title=" Las condiciones generales de contratación del transporte de mercancías por carretera">
-
                     Condiciones generales
 
                 </a>
-                
+                               
 
                 <a
                     href="#junta"
@@ -161,7 +155,9 @@
             <button
                 type="button"
                 class="menu-item menu-toggle"
-                id="btnManiobras">
+                id="btnEmpresarioMercantil"
+                aria-controls="submenuEmpresarioMercantil"
+                aria-expanded="false">
 
                 <span class="menu-icon">🧑‍💼</span>
 
@@ -180,7 +176,7 @@
 
             <div
                 class="submenu"
-                id="submenuManiobras">
+                id="submenuEmpresarioMercantil">
 
                 <a
                     href="#empremercantil"
@@ -267,12 +263,15 @@
             <button
                 type="button"
                 class="menu-item menu-toggle"
-                id="btnSeñalizacion">
+                id="btnDerechoSocial"
+                aria-controls="submenuDerechoSocial"
+                aria-expanded="false">
 
                 <span class="menu-icon">👩‍🔧</span>
 
                 <span class="menu-text">
                     DERECHO SOCIAL
+                </span>
 
                 <span class="menu-flecha">
                     ▼
@@ -285,7 +284,7 @@
 
             <div
                 class="submenu"
-                id="submenuSeñalizacion">
+                id="submenuDerechoSocial">
 
                 <a
                     href="#delegado"
@@ -337,12 +336,15 @@
             <button
                 type="button"
                 class="menu-item menu-toggle"
-                id="btnSeñalizacion">
+                id="btnDerechoFiscal"
+                aria-controls="submenuDerechoFiscal"
+                aria-expanded="false">
 
                 <span class="menu-icon">🏛️</span>
 
                 <span class="menu-text">
                     DERECHO FISCAL
+                </span>
 
                 <span class="menu-flecha">
                     ▼
@@ -355,7 +357,7 @@
 
             <div
                 class="submenu"
-                id="submenuSeñalizacion">
+                id="submenuDerechoFiscal">
 
                 <a
                     href="#eliva"
@@ -407,12 +409,15 @@
             <button
                 type="button"
                 class="menu-item menu-toggle"
-                id="btnSeñalizacion">
+                id="btnGestionComercial"
+                aria-controls="submenuGestionComercial"
+                aria-expanded="false">
 
                 <span class="menu-icon">📈</span>
 
                 <span class="menu-text">
                     GESTIÓN COMERCIAL
+                </span>
 
                 <span class="menu-flecha">
                     ▼
@@ -425,7 +430,7 @@
 
             <div
                 class="submenu"
-                id="submenuSeñalizacion">
+                id="submenuGestionComercial">
 
                 <a
                     href="#letracambio"
@@ -600,12 +605,15 @@
             <button
                 type="button"
                 class="menu-item menu-toggle"
-                id="btnSeñalizacion">
+                id="btnAccesoMercado"
+                aria-controls="submenuAccesoMercado"
+                aria-expanded="false">
 
                 <span class="menu-icon">🚛</span>
 
                 <span class="menu-text">
                     ACCESO AL MERCADO
+                </span>
 
                 <span class="menu-flecha">
                     ▼
@@ -618,7 +626,7 @@
 
             <div
                 class="submenu"
-                id="submenuSeñalizacion">
+                id="submenuAccesoMercado">
 
                 <a
                     href="#profesiontta"
@@ -700,12 +708,15 @@
             <button
                 type="button"
                 class="menu-item menu-toggle"
-                id="btnSeñalizacion">
+                id="btnNormasExplotacion"
+                aria-controls="submenuNormasExplotacion"
+                aria-expanded="false">
 
                 <span class="menu-icon">🛠️</span>
 
                 <span class="menu-text">
                     NORMAS DE EXPLOTACIÓN
+                </span>
 
                 <span class="menu-flecha">
                     ▼
@@ -718,7 +729,7 @@
 
             <div
                 class="submenu"
-                id="submenuSeñalizacion">
+                id="submenuNormasExplotacion">
 
                 <a
                     href="#pesodimension"
@@ -825,12 +836,15 @@
             <button
                 type="button"
                 class="menu-item menu-toggle"
-                id="btnSeñalizacion">
+                id="btnSeguridadCarretera"
+                aria-controls="submenuSeguridadCarretera"
+                aria-expanded="false">
 
                 <span class="menu-icon">🛣️</span>
 
                 <span class="menu-text">
                     SEGURIDAD EN CARRETERA
+                </span>
 
                 <span class="menu-flecha">
                     ▼
@@ -843,7 +857,7 @@
 
             <div
                 class="submenu"
-                id="submenuSeñalizacion">
+                id="submenuSeguridadCarretera">
 
                 <a
                     href="#permisocon"
@@ -1009,6 +1023,8 @@
 
     <!-- JAVASCRIPT -->
 
+    <script src="/js/paginacion-tema.js"></script>
     <script src="/js/menu.js"></script>
+    <script src="/js/tooltip.js"></script>
 </body>
 </html>
