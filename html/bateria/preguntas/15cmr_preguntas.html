@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de preguntas · Convenio CMR</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 18px 22px;
+            background: #f5f7fa;
+            color: #243247;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .cabecera-preguntas {
+            max-width: 1100px;
+            margin: 0 auto 20px;
+            padding: 18px 22px;
+            background: #173b68;
+            color: #fff;
+            border-radius: 10px;
+        }
+        .cabecera-preguntas h1 {
+            margin: 0 0 6px;
+            font-size: 21px;
+        }
+        .cabecera-preguntas p {
+            margin: 0;
+            font-size: 13px;
+            color: #e5eef9;
+        }
+        .preguntas-contenedor {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .enlace1 {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            font-size: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .pregunta {
+            background: #ffffff;
+            border: 1px solid #d9d9d9;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin: 18px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: small;
+        }
+        .pregunta .codigo {
+            margin: 0 0 15px;
+            color: #555;
+            font-size: 0.95rem;
+        }
+        .pregunta .texto-pregunta {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+        .pregunta > p:not(.codigo):not(.texto-pregunta):not(.solucion):not(.norma) {
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+        .pregunta .solucion {
+            margin-top: 18px;
+            padding-top: 12px;
+            border-top: 1px solid #ddd;
+        }
+        .pregunta .norma {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .pregunta:target {
+            background: #fff8e1;
+            border-left: 6px solid #f0a500;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            padding: 18px 22px;
+            scroll-margin-top: 30px;
+        }
+        .pregunta:target::before {
+            content: "📌 PREGUNTA SELECCIONADA";
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 700;
+            color: #b36b00;
+        }
+        .respuestas {
+            margin: 15px 0;
+        }
+        .respuestas p {
+            margin: 8px 0;
+            padding: 8px 12px;
+            background: #f7f7f7;
+            border-radius: 5px;
+            line-height: 1.5;
+        }
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .pregunta { padding: 15px; }
+            .cabecera-preguntas h1 { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="cabecera-preguntas">
+        <h1>Banco de preguntas · Convenio CMR</h1>
+        <p>79 preguntas del bloque 1A04 · Selecciona un código desde el manual para localizar la pregunta correspondiente.</p>
+    </header>
+    <main class="preguntas-contenedor">
+        <article class="pregunta" id="1A04001">
+            <p class="codigo"><strong>COD: 1A04001</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En el Convenio CMR, ¿cómo se certifica la carta de porte electrónica?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Mediante una firma electrónica.</p>
+                <p><strong>B:</strong> Mediante una firma autógrafa.</p>
+                <p><strong>C:</strong> Se puede certificar indistintamente mediante firma electrónica o firma autógrafa.</p>
+                <p><strong>D:</strong> El Convenio CMR no admite la carta de porte electrónica.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio Protocolo Adicional al Convenio CMR, art. 3</p>
+        </article>
+        <article class="pregunta" id="1A04002">
+            <p class="codigo"><strong>COD: 1A04002</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En el Convenio CMR, ¿es válida la carta de porte electrónica?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, es válida aunque no tiene la misma fuerza probatoria que la carta de porte en papel.</p>
+                <p><strong>B:</strong> Sí, es válida pero no tiene la misma equivalencia funcional que la carta de porte en papel.</p>
+                <p><strong>C:</strong> Sí, es válida y es equivalente a la carta de porte en papel.</p>
+                <p><strong>D:</strong> No es válida.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio Protocolo Adicional al Convenio CMR, art. 2</p>
+        </article>
+        <article class="pregunta" id="1A04003">
+            <p class="codigo"><strong>COD: 1A04003</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte de mercancías por carretera sometido al Convenio CMR, ¿qué debe revisar el transportista en el momento de hacerse cargo de la mercancía?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> La exactitud de las menciones contenidas en la carta de porte relativas al lugar y fecha de la redacción de la carta.</p>
+                <p><strong>B:</strong> La exactitud de las menciones contenidas en la carta de porte relativas a las instrucciones exigidas por las formalidades de aduanas.</p>
+                <p><strong>C:</strong> La exactitud de las menciones contenidas en la carta de porte relativas al número de paquetes y sus marcas.</p>
+                <p><strong>D:</strong> La exactitud de las menciones contenidas en la carta de porte relativas a los gastos del transporte.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 8</p>
+        </article>
+        <article class="pregunta" id="1A04004">
+            <p class="codigo"><strong>COD: 1A04004</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte de mercancías por carretera sometido al Convenio CMR, ¿qué debe revisar el transportista en el momento de hacerse cargo de la mercancía?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> La exactitud de las menciones contenidas en la carta de porte relativas al lugar y fecha de la redacción de la carta.</p>
+                <p><strong>B:</strong> La exactitud de las menciones contenidas en la carta de porte relativas a las instrucciones exigidas por las formalidades de aduanas.</p>
+                <p><strong>C:</strong> La exactitud de las menciones contenidas en la carta de porte relativas a los gastos del transporte.</p>
+                <p><strong>D:</strong> La exactitud de las menciones contenidas en la carta de porte relativas al número de bultos.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 8</p>
+        </article>
+        <article class="pregunta" id="1A04005">
+            <p class="codigo"><strong>COD: 1A04005</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Quién responde de los perjuicios que sufra el transportista por causa de inexactitud o insuficiencia en la denominación de la naturaleza de la mercancía y del modo de embalaje en un transporte sujeto al Convenio CMR?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> El remitente en todos los casos.</p>
+                <p><strong>B:</strong> El consignatario en todos los casos.</p>
+                <p><strong>C:</strong> El remitente, pero solo cuando el envío se hace a portes pagados.</p>
+                <p><strong>D:</strong> El consignatario, pero solo cuando el envío se hace a portes debidos.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 7</p>
+        </article>
+        <article class="pregunta" id="1A04006">
+            <p class="codigo"><strong>COD: 1A04006</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Quién responde de los perjuicios que sufra el transportista por causa de inexactitud o insuficiencia en las instrucciones exigidas por las formalidades de aduanas?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> El remitente en todos los casos.</p>
+                <p><strong>B:</strong> El consignatario en todos los casos.</p>
+                <p><strong>C:</strong> El remitente, pero solo cuando el envío se hace a portes pagados.</p>
+                <p><strong>D:</strong> El consignatario, pero solo cuando el envío se hace a portes debidos.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 7</p>
+        </article>
+        <article class="pregunta" id="1A04007">
+            <p class="codigo"><strong>COD: 1A04007</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Quién responde de los perjuicios que sufra el transportista por causa de inexactitud o insuficiencia en las indicaciones del nombre y domicilio del destinatario?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> El remitente en todos los casos.</p>
+                <p><strong>B:</strong> El consignatario en todos los casos.</p>
+                <p><strong>C:</strong> El remitente, pero solo cuando el envío se hace a portes pagados.</p>
+                <p><strong>D:</strong> El consignatario, pero solo cuando el envío se hace a portes debidos.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 7</p>
+        </article>
+        <article class="pregunta" id="1A04008">
+            <p class="codigo"><strong>COD: 1A04008</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte sucesivo de mercancías por carretera sometido al Convenio CMR, si un tribunal determina la cantidad a pagar en caso de pérdida de la mercancía y el transportista que efectúa el pago repite contra todos los demás porteadores al no poderse determinar quién fue el causante de la pérdida, ¿podrán estos promover discusión sobre el hecho de que la indemnización haya sido pagada?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, en todos los casos.</p>
+                <p><strong>B:</strong> Sí, pero solo si la reclamación se efectúa a través del tribunal que dictó la sentencia.</p>
+                <p><strong>C:</strong> No, siempre que hayan sido informados del proceso y hayan podido intervenir en el mismo.</p>
+                <p><strong>D:</strong> No, en ningún caso.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 39</p>
+        </article>
+        <article class="pregunta" id="1A04009">
+            <p class="codigo"><strong>COD: 1A04009</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> Si en una carta de porte CMR se incluye una cláusula en la que se invierte la carga de la prueba, ¿cómo calificaría esta cláusula el Convenio CMR?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Esta cláusula será nula.</p>
+                <p><strong>B:</strong> Esta cláusula será válida, siempre que la acepten las dos partes.</p>
+                <p><strong>C:</strong> Esta cláusula será válida, aunque una de las partes se niegue a aceptarla.</p>
+                <p><strong>D:</strong> Esta cláusula será válida solo en el transporte por carretera, no en el multimodal.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 41</p>
+        </article>
+        <article class="pregunta" id="1A04010">
+            <p class="codigo"><strong>COD: 1A04010</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> Si en una carta de porte CMR se incluye una cláusula en virtud de la cual el transportista se hace ceder las indemnizaciones derivadas del seguro de las mercancías. ¿cómo calificaría esta cláusula el Convenio CMR?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Esta cláusula será nula.</p>
+                <p><strong>B:</strong> Esta cláusula será válida, siempre que la acepten las dos partes.</p>
+                <p><strong>C:</strong> Esta cláusula será válida, aunque una de las partes se niegue a aceptarla.</p>
+                <p><strong>D:</strong> Esta cláusula será válida, siempre que la carga de la prueba corresponda al transportista.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 41</p>
+        </article>
+        <article class="pregunta" id="1A04011">
+            <p class="codigo"><strong>COD: 1A04011</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte sucesivo de mercancías por carretera sometido al Convenio CMR, el transportista que haya pagado una indemnización en virtud de las disposiciones de dicho convenio, ¿tiene derecho a repetir contra los transportistas que hayan participado en la ejecución del contrato?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Solo podrá reclamar al que lo ha precedido en el transporte.</p>
+                <p><strong>B:</strong> Solo podrá reclamar al primer transportista.</p>
+                <p><strong>C:</strong> Podrá reclamar a quien o quienes hubieran hecho el daño.</p>
+                <p><strong>D:</strong> Podrá reclamar a cualquiera que haya participado en el transporte.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 37</p>
+        </article>
+        <article class="pregunta" id="1A04012">
+            <p class="codigo"><strong>COD: 1A04012</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte sucesivo de mercancías sometido al Convenio CMR, como norma general, la acción por responsabilidad por pérdida, avería, o mora, ¿contra quién no se puede dirigir?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Contra el primer transportista.</p>
+                <p><strong>B:</strong> Contra un transportista intermedio que no conste que sea el causante de la pérdida, mora o avería.</p>
+                <p><strong>C:</strong> Contra el transportista que ejecutó la parte del transporte en cuyo curso se produjo el hecho que dio lugar a la pérdida, avería o retraso.</p>
+                <p><strong>D:</strong> Contra el último transportista.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> B</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 36</p>
+        </article>
+        <article class="pregunta" id="1A04013">
+            <p class="codigo"><strong>COD: 1A04013</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> El contrato de transporte internacional de mercancías por carretera sometido al Convenio CMR, ¿puede contener una cláusula atribuyendo competencia a un órgano arbitral?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> No, en ningún caso.</p>
+                <p><strong>B:</strong> Sí, siempre sin necesidad de otras condiciones.</p>
+                <p><strong>C:</strong> Sí, pero con la condición de que el órgano aplique las normas del Convenio CMR.</p>
+                <p><strong>D:</strong> Todas las respuestas anteriores son incorrectas.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 33</p>
+        </article>
+        <article class="pregunta" id="1A04014">
+            <p class="codigo"><strong>COD: 1A04014</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte sometido al Convenio CMR, en el caso de que el vehículo de carretera sea transportado por mar, ferrocarril, vía navegable interior o aire en una parte de su recorrido, sin ruptura de carga, ¿se aplicarán las normas del Convenio CMR a todo el recorrido?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Se aplicará el Convenio CMR solo al recorrido por carretera.</p>
+                <p><strong>B:</strong> Se aplicará el Convenio CMR solo al recorrido terrestre (ferrocarril-carretera).</p>
+                <p><strong>C:</strong> Se aplicará el Convenio CMR a los recorridos efectuados por cualquier modo de transporte, excepto el aéreo.</p>
+                <p><strong>D:</strong> Se aplicará el Convenio CMR a la totalidad del recorrido, como norma general, dejando a salvo determinados supuestos.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 2</p>
+        </article>
+        <article class="pregunta" id="1A04015">
+            <p class="codigo"><strong>COD: 1A04015</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> Si durante un transporte realizado de modo sucesivo por varios transportistas se produce daño a la mercancía, ¿quién deviene responsable, según el CMR?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Cada uno responde ante el cargador de la parte que realiza.</p>
+                <p><strong>B:</strong> Cada uno responde ante el cargador de la totalidad del transporte una vez que acepta la mercancía y la carta de porte, pero puede reclamar al responsable del daño.</p>
+                <p><strong>C:</strong> Cada uno responde en proporción a la parte de transporte que realiza.</p>
+                <p><strong>D:</strong> Hay responsabilidad solidaria, pero solo si se transporta en contenedores.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> B</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 34; Convenio CMR, art. 37</p>
+        </article>
+        <article class="pregunta" id="1A04016">
+            <p class="codigo"><strong>COD: 1A04016</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Puede acogerse un transportista, según el Convenio CMR, al límite de responsabilidad en los casos de pérdida, avería o retrasos causados en el transporte internacional?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, en todos los casos.</p>
+                <p><strong>B:</strong> Sí, en los casos en que no hubiera existido dolo por parte del transportista.</p>
+                <p><strong>C:</strong> Sí, pero solo cuando así lo hayan pactado las partes por escrito antes de iniciarse el servicio.</p>
+                <p><strong>D:</strong> En el transporte internacional no hay límite de responsabilidad.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> B</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 29</p>
+        </article>
+        <article class="pregunta" id="1A04017">
+            <p class="codigo"><strong>COD: 1A04017</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional de mercancías por carretera sometido a las reglas del Convenio CMR, ¿puede el remitente exigir del transportista la verificación del contenido de los paquetes?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, y el transportista podrá exigir que se le abonen los gastos de verificación.</p>
+                <p><strong>B:</strong> No tiene que exigir la verificación del contenido de los paquetes, puesto que es obligación del transportista verificarlos siempre.</p>
+                <p><strong>C:</strong> No, la verificación del contenido de los paquetes es un derecho del porteador y no puede ser nunca una exigencia del cargador.</p>
+                <p><strong>D:</strong> Ninguna de las respuestas anteriores es correcta, puesto que la verificación de los paquetes solo procede efectuarla a la llegada a destino y nunca en el lugar de carga de la mercancía.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 8</p>
+        </article>
+        <article class="pregunta" id="1A04018">
+            <p class="codigo"><strong>COD: 1A04018</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte de mercancías por carretera sometido al Convenio CMR, ¿qué debe revisar el transportista en el momento de hacerse cargo de la mercancía?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> La exactitud de las menciones contenidas en la carta de porte relativas al lugar y fecha de la redacción de la carta.</p>
+                <p><strong>B:</strong> El estado aparente de las mercancías y de su embalaje.</p>
+                <p><strong>C:</strong> La exactitud de las menciones contenidas en la carta de porte relativas a las instrucciones exigidas por las formalidades de aduanas.</p>
+                <p><strong>D:</strong> La exactitud de las menciones contenidas en la carta de porte relativas a los gastos del transporte.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> B</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 8</p>
+        </article>
+        <article class="pregunta" id="1A04019">
+            <p class="codigo"><strong>COD: 1A04019</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Admite el Convenio CMR el cambio de destinatario y de lugar de entrega de la mercancía?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, pero solo admite el cambio de la consignación sin variar la población.</p>
+                <p><strong>B:</strong> Se puede cambiar, aunque el transporte hubiera llegado al lugar inicialmente señalado como destino y el consignatario se hubiera hecho cargo de la mercancía.</p>
+                <p><strong>C:</strong> Se puede cambiar, como norma general, el destinatario y el lugar de entrega de la mercancía.</p>
+                <p><strong>D:</strong> No admite ningún cambio.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 12</p>
+        </article>
+        <article class="pregunta" id="1A04020">
+            <p class="codigo"><strong>COD: 1A04020</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, ¿en qué casos tendría aplicación la inclusión en la carta de porte de un interés especial en la entrega de la mercancía?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sería aplicable para el caso de pérdida de la mercancía.</p>
+                <p><strong>B:</strong> Sería aplicable para los casos de avería.</p>
+                <p><strong>C:</strong> Sería aplicable para el caso de retraso en la entrega.</p>
+                <p><strong>D:</strong> Todas las respuestas son correctas.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 26</p>
+        </article>
+        <article class="pregunta" id="1A04021">
+            <p class="codigo"><strong>COD: 1A04021</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, ejecutado de modo sucesivo por varios transportistas, ¿contra quién se puede dirigir, normalmente, la acción de responsabilidad en caso de pérdida, avería o mora?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Contra el primer transportista.</p>
+                <p><strong>B:</strong> Contra el último transportista.</p>
+                <p><strong>C:</strong> Contra el transportista que ejecutó la parte del transporte en cuyo curso se produjo el hecho que dio lugar a la pérdida, avería o mora.</p>
+                <p><strong>D:</strong> Contra cualquiera de los indicados en las respuestas anteriores.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 36</p>
+        </article>
+        <article class="pregunta" id="1A04022">
+            <p class="codigo"><strong>COD: 1A04022</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, ¿cuándo empieza a computar la prescripción en casos distintos de pérdida total o parcial, avería o retraso?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> A partir del día de la llegada del vehículo al destino.</p>
+                <p><strong>B:</strong> A partir de la expiración del plazo de un mes desde la conclusión del contrato de transporte.</p>
+                <p><strong>C:</strong> A partir de la expiración del plazo de dos meses desde la conclusión del contrato de transporte.</p>
+                <p><strong>D:</strong> A partir de la expiración del plazo de tres meses desde la conclusión del contrato de transporte.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 32</p>
+        </article>
+        <article class="pregunta" id="1A04023">
+            <p class="codigo"><strong>COD: 1A04023</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, ¿cuándo comienza el cómputo del plazo de prescripción en caso de pérdida total?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> A los treinta días de la entrega de la mercancía al transportista, en todos los casos.</p>
+                <p><strong>B:</strong> A los treinta días después de la expiración del plazo convenido para el transporte.</p>
+                <p><strong>C:</strong> A partir de sesenta días desde que el transportista se hizo cargo de la mercancía, si no se ha señalado plazo para el transporte.</p>
+                <p><strong>D:</strong> Las respuestas B y C son válidas.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 32</p>
+        </article>
+        <article class="pregunta" id="1A04024">
+            <p class="codigo"><strong>COD: 1A04024</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, ¿cuándo comienza el cómputo del plazo de prescripción en caso de pérdida total?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> A partir de 30 días desde la fecha en que el transportista se hizo cargo de la mercancía.</p>
+                <p><strong>B:</strong> A partir de 30 días desde la fecha en que el transportista comenzó el viaje.</p>
+                <p><strong>C:</strong> A partir de 30 días después de la expiración del plazo convenido para el transporte.</p>
+                <p><strong>D:</strong> A partir de 45 días desde que el vehículo llegue al destino.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 32</p>
+        </article>
+        <article class="pregunta" id="1A04025">
+            <p class="codigo"><strong>COD: 1A04025</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, ¿cuándo comienza el cómputo del plazo de prescripción en caso de mora?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Desde el día en que el transportista se hizo cargo de la mercancía.</p>
+                <p><strong>B:</strong> Desde el día en que la mercancía llegó al destino.</p>
+                <p><strong>C:</strong> Desde el día en que se entregó la mercancía.</p>
+                <p><strong>D:</strong> Desde el día en que el transportista recibió la reclamación por escrito.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 32</p>
+        </article>
+        <article class="pregunta" id="1A04026">
+            <p class="codigo"><strong>COD: 1A04026</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sujeto al Convenio CMR, cuando no ha habido pacto expreso de sometimiento, ¿qué jurisdicción de las que se mencionan no es competente?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> La del país donde el demandante tiene su residencia habitual.</p>
+                <p><strong>B:</strong> La del país donde el demandado tiene su residencia habitual.</p>
+                <p><strong>C:</strong> La del país de carga de la mercancía.</p>
+                <p><strong>D:</strong> La del país de descarga de la mercancía.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 31</p>
+        </article>
+        <article class="pregunta" id="1A04027">
+            <p class="codigo"><strong>COD: 1A04027</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, ¿qué jurisdicción podrá escoger el demandante para la resolución de los litigios, aparte de las de los países contratantes designadas de común acuerdo?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> La jurisdicción del país en que el demandado tiene su residencia habitual.</p>
+                <p><strong>B:</strong> La jurisdicción del país en que el transportista se hizo cargo de la mercancía.</p>
+                <p><strong>C:</strong> La jurisdicción del país donde esté situado el lugar designado para la entrega.</p>
+                <p><strong>D:</strong> Las tres respuestas anteriores son correctas.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 31</p>
+        </article>
+        <article class="pregunta" id="1A04028">
+            <p class="codigo"><strong>COD: 1A04028</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, un retraso en la entrega no dará lugar a indemnización más que en el caso de que se haya dirigido reserva por escrito. ¿Cuál es el plazo para presentar dichas reservas?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> 21 días desde la puesta de la mercancía a disposición.</p>
+                <p><strong>B:</strong> 5 días desde la puesta de la mercancía a disposición.</p>
+                <p><strong>C:</strong> 2 días desde la puesta de la mercancía a disposición.</p>
+                <p><strong>D:</strong> 1 día desde la puesta de la mercancía a disposición.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 30</p>
+        </article>
+        <article class="pregunta" id="1A04029">
+            <p class="codigo"><strong>COD: 1A04029</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, en el caso de averías o pérdidas no manifiestas, ¿qué plazo tiene el consignatario para reclamar?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> 24 horas a contar desde el momento de la entrega.</p>
+                <p><strong>B:</strong> 48 horas a contar desde el momento de la entrega.</p>
+                <p><strong>C:</strong> 7 días a contar desde la fecha de la entrega, excluidos domingos y festivos.</p>
+                <p><strong>D:</strong> 15 días a contar desde la fecha de la entrega, excluidos domingos y festivos.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 30</p>
+        </article>
+        <article class="pregunta" id="1A04030">
+            <p class="codigo"><strong>COD: 1A04030</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR que dé lugar a indemnización a quien tiene derecho sobre la mercancía, si esta se paga con retraso, ¿se pueden reclamar intereses?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, el CMR establece que los intereses serán los oficiales del país en que se reclame.</p>
+                <p><strong>B:</strong> Sí, el CMR establece que los intereses serán del 10 % anual.</p>
+                <p><strong>C:</strong> Sí, el CMR establece que los intereses serán del 5 % anual.</p>
+                <p><strong>D:</strong> No, el pago de la indemnización libera de responsabilidad al transportista.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 27</p>
+        </article>
+        <article class="pregunta" id="1A04031">
+            <p class="codigo"><strong>COD: 1A04031</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, cuando no hay declaración de valor de la mercancía, ¿cuál es el límite de responsabilidad del transportista?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> 4,50 euros por kilogramo de peso bruto que falte.</p>
+                <p><strong>B:</strong> 20 euros por kilogramo de peso bruto que falte.</p>
+                <p><strong>C:</strong> 8,33 unidades de cuenta por kilogramo de peso bruto que falte.</p>
+                <p><strong>D:</strong> 666,67 unidades de cuenta por bulto o 2 unidades de cuenta por kilogramo que falte, según sea la cantidad que resulte más favorable para el dueño de la mercancía.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 23</p>
+        </article>
+        <article class="pregunta" id="1A04032">
+            <p class="codigo"><strong>COD: 1A04032</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, si un transportista tiene que abonar una indemnización por pérdida total o parcial de la mercancía, ¿cómo será calculada dicha indemnización?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Será calculada de acuerdo con el valor de la mercancía en destino, como en el transporte interior.</p>
+                <p><strong>B:</strong> Será calculada de acuerdo con el valor que tenía la mercancía en el tiempo y lugar en que el transportista se hizo cargo de ella.</p>
+                <p><strong>C:</strong> Será calculada de acuerdo con el precio medio resultante de considerar los valores de la mercancía en origen y en destino.</p>
+                <p><strong>D:</strong> Será calculada por peritos nombrados por ambas partes.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> B</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 23</p>
+        </article>
+        <article class="pregunta" id="1A04033">
+            <p class="codigo"><strong>COD: 1A04033</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, si el remitente entrega al transportista una mercancía peligrosa sin comunicarle tal circunstancia ni hacerlo constar en la carta de porte, ¿qué puede hacer el transportista?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Destruirla.</p>
+                <p><strong>B:</strong> Descargarla.</p>
+                <p><strong>C:</strong> Convertirla en inofensiva.</p>
+                <p><strong>D:</strong> Las tres respuestas anteriores son correctas.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 22</p>
+        </article>
+        <article class="pregunta" id="1A04034">
+            <p class="codigo"><strong>COD: 1A04034</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, si no se ha convenido plazo para la entrega de la mercancía, ¿cuándo se considera perdida?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Cuando han transcurrido 60 días después de que el transportista se hizo cargo de la mercancía.</p>
+                <p><strong>B:</strong> Cuando han transcurrido 45 días después de que el transportista se hizo cargo de la mercancía.</p>
+                <p><strong>C:</strong> Cuando han transcurrido 30 días después de que el transportista se hizo cargo de la mercancía.</p>
+                <p><strong>D:</strong> Cuando han transcurrido 20 días después de que el transportista se hizo cargo de la mercancía.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 20</p>
+        </article>
+        <article class="pregunta" id="1A04035">
+            <p class="codigo"><strong>COD: 1A04035</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, ¿cuándo se considera perdida una mercancía?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Cuando han transcurrido 10 días sin efectuarse la entrega, después del plazo convenido para la misma.</p>
+                <p><strong>B:</strong> Cuando han transcurrido 48 horas sin efectuarse la entrega, después del plazo convenido para la misma.</p>
+                <p><strong>C:</strong> Cuando han transcurridos 30 días sin efectuarse la entrega, después del plazo convenido para la misma.</p>
+                <p><strong>D:</strong> Cuando han transcurrido 60 días sin efectuarse la entrega, después del plazo convenido para la misma.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 20</p>
+        </article>
+        <article class="pregunta" id="1A04036">
+            <p class="codigo"><strong>COD: 1A04036</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, ¿puede el transportista proceder a la venta de la mercancía sin esperar instrucciones del que tiene derecho sobre ella?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> No, no se puede proceder a la venta en ningún caso sin haber pedido primero instrucciones a la persona que tenga derecho sobre la mercancía.</p>
+                <p><strong>B:</strong> Sí, siempre que así lo justifique la naturaleza perecedera de la mercancía.</p>
+                <p><strong>C:</strong> Sí, siempre que los gastos de custodia sean excesivos en relación con el valor de la mercancía.</p>
+                <p><strong>D:</strong> Las respuestas B y C son correctas.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 16</p>
+        </article>
+        <article class="pregunta" id="1A04037">
+            <p class="codigo"><strong>COD: 1A04037</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, cuando el destinatario haya hecho uso del poder de disposición y el nuevo consignatario rechace recibir la mercancía, ¿qué deberá hacer el transportista?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Deberá pedir instrucciones al primer consignatario que ha hecho uso del poder de disposición.</p>
+                <p><strong>B:</strong> Deberá pedir instrucciones al remitente.</p>
+                <p><strong>C:</strong> Deberá proceder al depósito de las mercancías.</p>
+                <p><strong>D:</strong> Deberá regresar al primer punto de destino y entregarlas al consignatario que ejerció el derecho de disposición.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 15</p>
+        </article>
+        <article class="pregunta" id="1A04038">
+            <p class="codigo"><strong>COD: 1A04038</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, cuando después de la llegada de la mercancía al lugar de destino se presenten impedimentos para la entrega, ¿cómo debe proceder el transportista?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> El transportista procederá, de forma inmediata, a depositar la mercancía en el juzgado, junta arbitral u organismo equivalente.</p>
+                <p><strong>B:</strong> El transportista deberá volver a su lugar de origen con la mercancía.</p>
+                <p><strong>C:</strong> El transportista deberá proceder a la venta de la mercancía a través del organismo competente en el lugar de la entrega.</p>
+                <p><strong>D:</strong> El transportista deberá pedir instrucciones al remitente.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 15</p>
+        </article>
+        <article class="pregunta" id="1A04039">
+            <p class="codigo"><strong>COD: 1A04039</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, cuando el transportista no ejecute las órdenes que se le den en virtud del derecho de disposición, siendo posible su cumplimiento, ¿cómo tendrá que responder?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> No tendrá ninguna responsabilidad si hace la entrega en el lugar previsto en la carta de porte.</p>
+                <p><strong>B:</strong> No tendrá ninguna responsabilidad si hace la entrega al destinatario previsto en la carta de porte.</p>
+                <p><strong>C:</strong> Responderá, ante quien tenga derecho sobre las mercancías, de los perjuicios causados por este hecho.</p>
+                <p><strong>D:</strong> Las respuestas A y B son correctas.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 12</p>
+        </article>
+        <article class="pregunta" id="1A04040">
+            <p class="codigo"><strong>COD: 1A04040</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, cuando se ejercita el derecho de disposición, ¿qué debe hacer el transportista si no puede llevar a cabo las nuevas instrucciones recibidas?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Debe suspender el transporte inmediatamente y depositar las mercancías ante la junta arbitral u organismo similar del país donde se encuentre.</p>
+                <p><strong>B:</strong> Debe continuar el viaje en las condiciones originarias.</p>
+                <p><strong>C:</strong> Debe comunicarlo inmediatamente a la persona que dio las órdenes.</p>
+                <p><strong>D:</strong> Debe vender las mercancías por cuenta del cargador o de quien tenga derecho sobre las mercancías.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 12</p>
+        </article>
+        <article class="pregunta" id="1A04041">
+            <p class="codigo"><strong>COD: 1A04041</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, ejecutado de modo sucesivo por varios transportistas, en el caso de que no se pueda determinar quién ha causado la pérdida o avería de la mercancía transportada, ¿cómo se responderá?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> El consignatario podrá dirigirse contra cualquiera de los transportistas que hayan intervenido en el transporte, ya sea este el primero, segundo, tercero, cuarto o sucesivo, haya hecho reservas a la carta de porte o no.</p>
+                <p><strong>B:</strong> Los transportistas pagarán la cantidad reclamada a partes iguales.</p>
+                <p><strong>C:</strong> Los transportistas pagarán la cantidad reclamada en proporción a la cuota de remuneración que hayan tenido en el transporte.</p>
+                <p><strong>D:</strong> Los transportistas pagarán la cantidad reclamada en proporción a la distancia cubierta por cada uno de ellos, con independencia de la cuota de remuneración que les corresponda.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 37</p>
+        </article>
+        <article class="pregunta" id="1A04042">
+            <p class="codigo"><strong>COD: 1A04042</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Qué limite tiene el derecho de disposición en un transporte internacional de mercancías por carretera sometido al CMR?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Es ilimitado, es decir, incluso después de llegada la mercancía al destino, el consignatario puede pedir que se entreguen las mercancías a otra persona, y así sucesivamente, pagando los gastos originados.</p>
+                <p><strong>B:</strong> Está limitado a tres cambios de consignación.</p>
+                <p><strong>C:</strong> Una vez ejercido el derecho de disposición por el destinatario, el nuevo destinatario no puede a su vez designar a otro distinto.</p>
+                <p><strong>D:</strong> La ejecución de las nuevas instrucciones será siempre obligatoria, sin que el transportista pueda disculparse en ningún caso.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 12</p>
+        </article>
+        <article class="pregunta" id="1A04043">
+            <p class="codigo"><strong>COD: 1A04043</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, ¿cómo se puede ejercer el derecho de disposición?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Basta con pedirlo al transportista por fax.</p>
+                <p><strong>B:</strong> Basta con pedirlo telefónicamente.</p>
+                <p><strong>C:</strong> Se debe presentar el primer ejemplar de la carta de porte, en la que deben estar escritas las nuevas instrucciones dadas al transportista.</p>
+                <p><strong>D:</strong> De cualquier forma, siempre que no se cambie la consignación.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 12</p>
+        </article>
+        <article class="pregunta" id="1A04044">
+            <p class="codigo"><strong>COD: 1A04044</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, ejecutado de modo sucesivo por varios transportistas, en el caso de reclamación por pérdida, avería o retraso, si un transportista resulta insolvente y no paga, ¿qué ocurrirá con la parte de la indemnización que le corresponda pagar?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Se repartirá entre todos los demás transportistas en proporción a la remuneración de cada uno.</p>
+                <p><strong>B:</strong> El cargador perderá la parte que le correspondería pagar al transportista insolvente cuando el viaje sea a portes pagados.</p>
+                <p><strong>C:</strong> El consignatario perderá la parte que le correspondería pagar al transportista insolvente cuando el viaje sea a portes debidos.</p>
+                <p><strong>D:</strong> La cantidad faltante se cobrará a través de las organizaciones garantes del transporte internacional.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 38</p>
+        </article>
+        <article class="pregunta" id="1A04045">
+            <p class="codigo"><strong>COD: 1A04045</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En el transporte internacional de mercancías por carretera sujeto al CMR, ¿en qué consiste el derecho de disposición del remitente?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Consiste en poder solicitar que se detenga el transporte.</p>
+                <p><strong>B:</strong> Consiste en poder modificar el lugar previsto para la entrega.</p>
+                <p><strong>C:</strong> Consiste en poder cambiar el consignatario.</p>
+                <p><strong>D:</strong> Todas las respuestas anteriores son correctas.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 12</p>
+        </article>
+        <article class="pregunta" id="1A04046">
+            <p class="codigo"><strong>COD: 1A04046</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, si el transportista no tiene medios razonables para verificar la exactitud de los datos contenidos en la carta de porte sobre el número de paquetes y sus marcas, ¿qué debe hacer?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> No realizar el transporte.</p>
+                <p><strong>B:</strong> Buscar dos testigos que confirmen sus apreciaciones.</p>
+                <p><strong>C:</strong> Anotar en la carta de porte sus reservas motivadamente.</p>
+                <p><strong>D:</strong> Reclamar la presencia de la Junta Arbitral de Transportes.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 8</p>
+        </article>
+        <article class="pregunta" id="1A04047">
+            <p class="codigo"><strong>COD: 1A04047</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, ¿qué cuestión de las siguientes no está obligado a revisar el transportista en el momento de hacerse cargo de la mercancía?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> La exactitud de las menciones de la carta de porte relativas al número de paquetes.</p>
+                <p><strong>B:</strong> La exactitud de las menciones de la carta de porte relativas a las marcas y números de los paquetes.</p>
+                <p><strong>C:</strong> La suficiencia de los documentos aduaneros.</p>
+                <p><strong>D:</strong> El estado aparente de la mercancía y de su embalaje.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 8</p>
+        </article>
+        <article class="pregunta" id="1A04048">
+            <p class="codigo"><strong>COD: 1A04048</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Cuál de las menciones enumeradas a continuación no es obligatorio que figure en la carta de porte CMR?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Lugar y fecha de su redacción.</p>
+                <p><strong>B:</strong> Matrícula del vehículo que efectúa el transporte.</p>
+                <p><strong>C:</strong> Nombre y domicilio del remitente.</p>
+                <p><strong>D:</strong> Nombre y domicilio del transportista.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> B</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 6</p>
+        </article>
+        <article class="pregunta" id="1A04049">
+            <p class="codigo"><strong>COD: 1A04049</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> Si un transporte sometido al Convenio CMR está compuesto por lotes distintos o incluye mercancías diferentes o que deban ser cargadas en vehículos distintos, ¿cuántas cartas de porte se expedirán?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> El remitente o el transportista tienen derecho a exigir la expedición de tantas cartas de porte como clases o lotes de mercancías contemple el contrato o como vehículos hayan de ser utilizados.</p>
+                <p><strong>B:</strong> Se expedirán únicamente tres ejemplares de la carta de porte en todo caso.</p>
+                <p><strong>C:</strong> Se expedirán tantas cartas de porte como vehículos deban ser utilizados, exclusivamente.</p>
+                <p><strong>D:</strong> Se expedirán tantas cartas de porte como clases de mercancías contemple el contrato, exclusivamente.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 5</p>
+        </article>
+        <article class="pregunta" id="1A04050">
+            <p class="codigo"><strong>COD: 1A04050</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Cómo se reparten los ejemplares en que se expida la carta de porte de un transporte sometido al Convenio CMR?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Dos ejemplares quedarán en poder del transportista y una copia se le entregará al remitente.</p>
+                <p><strong>B:</strong> Un ejemplar quedará en poder del transportista y dos copias se le entregarán al remitente.</p>
+                <p><strong>C:</strong> Un ejemplar se lo quedará el transportista y otro se entregará al remitente.</p>
+                <p><strong>D:</strong> El primer ejemplar se entregará al remitente, el segundo acompañará a la mercancía y el tercero será conservado por el transportista.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 5</p>
+        </article>
+        <article class="pregunta" id="1A04051">
+            <p class="codigo"><strong>COD: 1A04051</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Cuántos ejemplares se expedirán de la carta de porte correspondiente a un transporte sometido a las reglas del Convenio CMR?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Se expedirán un ejemplar original y tres copias.</p>
+                <p><strong>B:</strong> Se expedirán tres ejemplares originales.</p>
+                <p><strong>C:</strong> Se expedirán dos ejemplares originales y dos copias.</p>
+                <p><strong>D:</strong> Se expedirán un ejemplar original y tantas copias como soliciten el cargador o el transportista.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> B</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 5</p>
+        </article>
+        <article class="pregunta" id="1A04052">
+            <p class="codigo"><strong>COD: 1A04052</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Cuál es el ámbito de responsabilidad del transportista en un transporte sujeto al Convenio CMR?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> El transportista responderá de sus propios actos, exclusivamente.</p>
+                <p><strong>B:</strong> El transportista responderá de sus propios actos y de los de sus empleados.</p>
+                <p><strong>C:</strong> El transportista responderá de los actos de otras personas a cuyo servicio recurra para la ejecución del transporte.</p>
+                <p><strong>D:</strong> Las respuestas B y C son correctas.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 3</p>
+        </article>
+        <article class="pregunta" id="1A04053">
+            <p class="codigo"><strong>COD: 1A04053</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Las disposiciones del Convenio CMR se pueden alterar por acuerdos particulares entre dos partes firmantes del mismo?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, en todos los casos.</p>
+                <p><strong>B:</strong> Sí, para acordar su no aplicación al tráfico fronterizo.</p>
+                <p><strong>C:</strong> Sí, pero solo se pueden modificar parcialmente, como en el caso de aumentar las causas de irresponsabilidad del transportista y otras similares.</p>
+                <p><strong>D:</strong> No, en ningún caso.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> B</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 1</p>
+        </article>
+        <article class="pregunta" id="1A04054">
+            <p class="codigo"><strong>COD: 1A04054</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿A cuál de los transportes enumerados a continuación se aplica el Convenio CMR?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Transportes en vehículos de hasta 3,5 toneladas de masa máxima autorizada.</p>
+                <p><strong>B:</strong> Transportes bajo regulación de convenios postales internacionales.</p>
+                <p><strong>C:</strong> Transportes funerarios.</p>
+                <p><strong>D:</strong> Transportes de mudanzas.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 1</p>
+        </article>
+        <article class="pregunta" id="1A04055">
+            <p class="codigo"><strong>COD: 1A04055</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Se aplicará el Convenio CMR en una mudanza internacional realizada por carretera, entre dos países que son firmantes de dicho convenio, y efectuada por un transportista perteneciente a un país que también ha firmado el convenio?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, siempre que los países por los que discurra el transporte sean también firmantes del convenio.</p>
+                <p><strong>B:</strong> Sí, en todos los casos.</p>
+                <p><strong>C:</strong> Sí, como norma general, salvo en el caso de que la mudanza pertenezca a un organismo oficial.</p>
+                <p><strong>D:</strong> No, en ningún caso.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 1</p>
+        </article>
+        <article class="pregunta" id="1A04056">
+            <p class="codigo"><strong>COD: 1A04056</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Se aplicará el Convenio CMR en un transporte internacional con destino a un país firmante de este convenio, en el que el cargador es un organismo internacional y el consignatario un organismo oficial del país de destino?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, se aplicará como norma general, salvo que se trate de transportes excluidos por razón de la mercancía.</p>
+                <p><strong>B:</strong> Sí, pero solo si el vehículo pertenece a un transportista particular de un país firmante del CMR.</p>
+                <p><strong>C:</strong> Sí, se aplicará en todo caso.</p>
+                <p><strong>D:</strong> No, el convenio solo se aplica a los transportes privados.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 1</p>
+        </article>
+        <article class="pregunta" id="1A04057">
+            <p class="codigo"><strong>COD: 1A04057</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿El CMR se aplica a todos los contratos de transporte?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, sin excepciones.</p>
+                <p><strong>B:</strong> Sí, siempre que se trate de contratos de transporte internacional.</p>
+                <p><strong>C:</strong> No, solo se aplica a los contratos de transporte internacional de mercancías por carretera a título oneroso, que tengan origen y destino en dos países distintos, uno de los cuales sea firmante del Convenio, y se admiten excepciones.</p>
+                <p><strong>D:</strong> No, solo se aplica a los contratos de transporte dentro de la Comunidad Europea.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 1</p>
+        </article>
+        <article class="pregunta" id="1A04058">
+            <p class="codigo"><strong>COD: 1A04058</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> El remitente, según el Convenio CMR, ¿puede modificar el punto de entrega?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, incluso después de haber sido entregada la mercancía al destinatario.</p>
+                <p><strong>B:</strong> Sí, incluso aunque suponga dividir la consignación.</p>
+                <p><strong>C:</strong> Sí, antes de que la mercancía se entregue al consignatario.</p>
+                <p><strong>D:</strong> No.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 12</p>
+        </article>
+        <article class="pregunta" id="1A04059">
+            <p class="codigo"><strong>COD: 1A04059</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> Si el Convenio CMR regula las condiciones por las que se rigen los contratos de transporte internacional de mercancías por carretera, ¿para qué sirve la regulación del contrato de transporte contenida en la Ley 15/2009?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Son lo mismo y tienen igual aplicación.</p>
+                <p><strong>B:</strong> El Convenio CMR es más moderno y completa a la Ley 15/2009.</p>
+                <p><strong>C:</strong> La Ley 15/2009 regula la parte del transporte realizada dentro de España y el CMR se aplica al trayecto fuera de España.</p>
+                <p><strong>D:</strong> El CMR solo se aplica a los contratos de transporte internacional, mientras que la Ley 15/2009 se aplica a los contratos de transporte nacional.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Ley 15/2009, art. 1; Convenio CMR, art. 1</p>
+        </article>
+        <article class="pregunta" id="1A04060">
+            <p class="codigo"><strong>COD: 1A04060</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> Cuando un transporte internacional de mercancías, sujeto a las prescripciones del Convenio CMR, está pactado en un único contrato, pero es ejecutado por sucesivos transportistas, ¿cada uno de ellos responde ante el cargador de la totalidad del transporte?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, una vez acepta la mercancía y la carta de porte.</p>
+                <p><strong>B:</strong> No, solo responde de los daños sufridos durante el trayecto que efectivamente realizó.</p>
+                <p><strong>C:</strong> No, solo responde el transportista que contrató con el cargador.</p>
+                <p><strong>D:</strong> No, solo responden el primero y el último transportista.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 34</p>
+        </article>
+        <article class="pregunta" id="1A04061">
+            <p class="codigo"><strong>COD: 1A04061</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Quiénes deben firmar la carta de porte correspondiente a un transporte sujeto al Convenio CMR?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Cargador y remitente.</p>
+                <p><strong>B:</strong> Remitente y transportista.</p>
+                <p><strong>C:</strong> Remitente y destinatario.</p>
+                <p><strong>D:</strong> Destinatario y transportista.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> B</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 5</p>
+        </article>
+        <article class="pregunta" id="1A04062">
+            <p class="codigo"><strong>COD: 1A04062</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿El Convenio sobre el contrato de transporte internacional de mercancías por carretera, CMR, es de aplicación a los servicios de transporte internacional por carretera efectuados con vehículos de temperatura dirigida?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí.</p>
+                <p><strong>B:</strong> Sí, pero depende de los países firmantes y de las épocas.</p>
+                <p><strong>C:</strong> Sí, cuando se utilizan isotermos refrigerados; no, si se usan los frigoríficos y caloríficos.</p>
+                <p><strong>D:</strong> No.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 1</p>
+        </article>
+        <article class="pregunta" id="1A04063">
+            <p class="codigo"><strong>COD: 1A04063</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> Si el que tiene derecho sobre una mercancía, transportada conforme al Convenio CMR, prueba que resultó perjudicado por la mora en la entrega y no existe en la carta de porte una declaración de interés especial en la entrega, ¿cuál es el límite de responsabilidad para el transportista?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> El precio del transporte.</p>
+                <p><strong>B:</strong> El valor de la mercancía.</p>
+                <p><strong>C:</strong> La suma del valor de la mercancía más el precio del transporte.</p>
+                <p><strong>D:</strong> El doble del precio del transporte.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 23</p>
+        </article>
+        <article class="pregunta" id="1A04064">
+            <p class="codigo"><strong>COD: 1A04064</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En el Convenio CMR se establece un tipo uniforme de contrato de transporte. ¿Cómo se denomina el documento en el cual se formaliza dicho contrato?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Albarán de carga CMR.</p>
+                <p><strong>B:</strong> Carta de porte.</p>
+                <p><strong>C:</strong> Declaración administrativa de porte.</p>
+                <p><strong>D:</strong> Tríptico CMR.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> B</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 4</p>
+        </article>
+        <article class="pregunta" id="1A04065">
+            <p class="codigo"><strong>COD: 1A04065</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Qué se conoce con las siglas CMR?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> El Convenio relativo al contrato de transporte internacional de mercancías.</p>
+                <p><strong>B:</strong> El  Convenio relativo al contrato de transporte terrestre internacional de mercancías.</p>
+                <p><strong>C:</strong> El  contrato de transporte regular de mercancías por carretera.</p>
+                <p><strong>D:</strong> El Convenio relativo al contrato de transporte internacional de mercancías por carretera.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, Título</p>
+        </article>
+        <article class="pregunta" id="1A04066">
+            <p class="codigo"><strong>COD: 1A04066</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> Según el Convenio CMR, ¿corresponde al transportista probar que la pérdida o avería de una mercancía se ha producido por circunstancias inevitables durante el transporte, para quedar exonerado de responsabilidad?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, en todos los casos.</p>
+                <p><strong>B:</strong> Sí, pero solo en ciertos supuestos.</p>
+                <p><strong>C:</strong> No, la prueba le corresponde al consignatario.</p>
+                <p><strong>D:</strong> No, la prueba le corresponde al remitente.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 18</p>
+        </article>
+        <article class="pregunta" id="1A04067">
+            <p class="codigo"><strong>COD: 1A04067</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> Según el Convenio CMR, en el caso de que el transportista acepte las mercancías sin anotar reservas motivadas en la carta de porte:</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> se presumirá que la mercancía está en buen estado aparente.</p>
+                <p><strong>B:</strong> se presumirá que el embalaje está en buen estado aparente.</p>
+                <p><strong>C:</strong> se presumirá que el número de paquetes es conforme con lo indicado en la carta de porte.</p>
+                <p><strong>D:</strong> Todas las respuestas son correctas.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 9</p>
+        </article>
+        <article class="pregunta" id="1A04068">
+            <p class="codigo"><strong>COD: 1A04068</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> Según el Convenio CMR, ¿el transportista puede aducir defecto de los vehículos utilizados para exonerarse de responsabilidad?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, pues una avería en el medio de transporte es una causa legal de exención de responsabilidad del transportista.</p>
+                <p><strong>B:</strong> Sí, cuando la avería del vehículo sea causa única del daño a la mercancía.</p>
+                <p><strong>C:</strong> No puede aducir dicha causa.</p>
+                <p><strong>D:</strong> Sí, cuando la avería del vehículo no sea previsible.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 17</p>
+        </article>
+        <article class="pregunta" id="1A04069">
+            <p class="codigo"><strong>COD: 1A04069</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> Según el Convenio CMR, ¿es responsable el transportista en caso de pérdida o avería de la mercancía transportada?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, pero solo cuando la pérdida o avería de la mercancía deriva de vicio propio de esta.</p>
+                <p><strong>B:</strong> Sí, cuando la pérdida o avería se produzca entre la recepción y entrega de la mercancía y no sea por vicio propio de la mercancía o por circunstancias que el transportista no pudo evitar y cuyas consecuencias no pudo impedir.</p>
+                <p><strong>C:</strong> Sí, siempre.</p>
+                <p><strong>D:</strong> Sí, pero solo cuando la pérdida ocurre a causa de un accidente de tráfico.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> B</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 17</p>
+        </article>
+        <article class="pregunta" id="1A04070">
+            <p class="codigo"><strong>COD: 1A04070</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Puede el transportista, según el Convenio CMR, proceder a la venta de las mercancías transportadas?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> En ningún caso.</p>
+                <p><strong>B:</strong> Cuando así lo justifique la naturaleza perecedera o el estado de las mercancías.</p>
+                <p><strong>C:</strong> Siempre que lo justifique su derecho lesionado, puede proceder a la venta de las mercancías transportadas.</p>
+                <p><strong>D:</strong> Solo con autorización expresa del remitente.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> B</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 16</p>
+        </article>
+        <article class="pregunta" id="1A04071">
+            <p class="codigo"><strong>COD: 1A04071</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> Si el transportista no hace la anotación de reservas en la carta de porte CMR, ¿se presume que la mercancía y su embalaje estaban en buen estado cuando fue entregada para el transporte?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí.</p>
+                <p><strong>B:</strong> No.</p>
+                <p><strong>C:</strong> No está permitida la anotación de reservas en la carta de porte regulada por el Convenio CMR.</p>
+                <p><strong>D:</strong> Las reservas se refieren a la obligación de guardar espacio en el vehículo para un transporte y no al estado de la mercancía.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 9</p>
+        </article>
+        <article class="pregunta" id="1A04072">
+            <p class="codigo"><strong>COD: 1A04072</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿La pérdida de la carta de porte correspondiente a un transporte de mercancías sujeto al Convenio CMR afecta a la validez del contrato?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> No afecta a la existencia ni a la validez del contrato de transporte.</p>
+                <p><strong>B:</strong> Sí afecta, pues es imprescindible para dejar constancia de la existencia del contrato de transporte internacional.</p>
+                <p><strong>C:</strong> Sí afecta y obliga a la inmediata detención de los vehículos, ya que no pueden circular sin dicha carta de porte.</p>
+                <p><strong>D:</strong> Sí afecta y supondrá considerar que el transporte tiene ámbito nacional.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 4</p>
+        </article>
+        <article class="pregunta" id="1A04073">
+            <p class="codigo"><strong>COD: 1A04073</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> Si, en un transporte internacional de mercancías sujeto al Convenio CMR, no se confecciona la carta de porte, ¿cómo queda afectado el contrato?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> No afecta a la existencia ni a la validez del contrato de transporte.</p>
+                <p><strong>B:</strong> Sin carta de porte no existirá contrato, pues se trata de un elemento esencial para la existencia del contrato de transporte internacional.</p>
+                <p><strong>C:</strong> El contrato se entenderá nulo y no producirá efectos jurídicos.</p>
+                <p><strong>D:</strong> El transporte no se considerará de ámbito internacional y quedará sometido a la legislación del país en que se encuentre el vehículo en cada momento, aunque ese país sea firmante del Convenio CMR.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 4</p>
+        </article>
+        <article class="pregunta" id="1A04074">
+            <p class="codigo"><strong>COD: 1A04074</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Están sujetos al Convenio CMR los contratos de transporte internacional de mudanzas por carretera?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, siempre.</p>
+                <p><strong>B:</strong> No.</p>
+                <p><strong>C:</strong> Según lo que acuerden las partes contratantes.</p>
+                <p><strong>D:</strong> Solo están excluidos los que no se realizan en vehículos capitoné.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> B</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 1</p>
+        </article>
+        <article class="pregunta" id="1A04075">
+            <p class="codigo"><strong>COD: 1A04075</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Cuál es el ámbito de aplicación del Convenio CMR?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Todos los contratos de transporte de mercancías por carretera por cuenta ajena efectuados entre dos o más países.</p>
+                <p><strong>B:</strong> Cualquier contrato de transporte terrestre de mercancías internacional y por cuenta ajena.</p>
+                <p><strong>C:</strong> Solo las actividades de intermediación en transporte internacional de mercancías.</p>
+                <p><strong>D:</strong> Los contratos de transporte internacional de mercancías por carretera, siempre que el lugar de carga o el de descarga se encuentren en un país firmante del Convenio.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 1</p>
+        </article>
+        <article class="pregunta" id="1A04076">
+            <p class="codigo"><strong>COD: 1A04076</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> ¿Cuándo prescribe la responsabilidad por la pérdida o avería de las mercancías en un servicio de transporte internacional por carretera sometido al CMR?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Como regla general, al cabo de un año y, si existiera dolo, a los tres años.</p>
+                <p><strong>B:</strong> Como regla general, a los cinco años y, si existiera dolo, a los diez años.</p>
+                <p><strong>C:</strong> No existe plazo para la prescripción.</p>
+                <p><strong>D:</strong> A los seis meses de la finalización del transporte o del día en que debía haber llegado la mercancía.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> A</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 32</p>
+        </article>
+        <article class="pregunta" id="1A04077">
+            <p class="codigo"><strong>COD: 1A04077</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En el ámbito del Convenio CMR, ¿puede emitirse por medios electrónicos algún documento?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Sí, la carta de porte.</p>
+                <p><strong>B:</strong> Sí, una instrucción.</p>
+                <p><strong>C:</strong> No.</p>
+                <p><strong>D:</strong> Las respuestas A y B son correctas.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> D</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio Protocolo Adicional al Convenio CMR, art. 2</p>
+        </article>
+        <article class="pregunta" id="1A04078">
+            <p class="codigo"><strong>COD: 1A04078</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En el ámbito del Convenio CMR, en caso de utilizar la carta de porte electrónica:</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> el remitente entregará al transportista, a solicitud de este, un recibo de las mercancías.</p>
+                <p><strong>B:</strong> el transportista entregará al remitente, a solicitud de este, un recibo de las mercancías.</p>
+                <p><strong>C:</strong> no habrá obligación, por parte del remitente ni del transportista, de entregar ningún documento.</p>
+                <p><strong>D:</strong> La carta de porte electrónica solo se puede utilizar en transportes nacionales.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> B</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio Protocolo Adicional al Convenio CMR, art. 6</p>
+        </article>
+        <article class="pregunta" id="1A04079">
+            <p class="codigo"><strong>COD: 1A04079</strong></p>
+            <p class="texto-pregunta"><strong>PREGUNTA:</strong> En un transporte internacional sometido al Convenio CMR, ¿qué debe hacer el transportista si, antes de llegar al destino, se hace imposible la ejecución del contrato en los términos previstos en la carta de porte?</p>
+            <div class="respuestas">
+                <p><strong>A:</strong> Solicitar siempre instrucciones del remitente.</p>
+                <p><strong>B:</strong> Solicitar siempre instrucciones del destinatario.</p>
+                <p><strong>C:</strong> Solicitar instrucciones de quien tenga en ese momento derecho de disposición de la mercancía.</p>
+                <p><strong>D:</strong> Ejecutar el transporte en el modo en que resulte posible.</p>
+            </div>
+            <p class="solucion"><strong>SOLUCIÓN:</strong> C</p>
+            <p class="norma"><strong>NORMA:</strong> Convenio CMR, art. 14</p>
+        </article>
+    </main>
+</body>
+</html>
