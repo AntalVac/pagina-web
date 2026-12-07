@@ -1,0 +1,70 @@
+<div class="pantalla-en-construccion" role="region" aria-label="Apartado en construcción">
+  <button type="button"
+          class="pantalla-en-construccion__cerrar"
+          aria-label="Volver al apartado anterior"
+          title="Volver al apartado anterior"
+          onclick="window.volverDesdePantallaProvisional();">
+    ×
+  </button>
+
+  <img src="/img/en_construccion.webp"
+       alt="Estamos mejorando la web. Este apartado está en construcción."
+       class="pantalla-en-construccion__imagen">
+</div>
+
+<style>
+  .pantalla-en-construccion {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100%;
+    padding: 24px;
+    background: #f7fafc;
+    overflow: hidden;
+  }
+
+  .pantalla-en-construccion__imagen {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 48px);
+    object-fit: contain;
+  }
+
+  .pantalla-en-construccion__cerrar {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(34, 48, 65, .88);
+    color: #fff;
+    font: 32px/1 Arial, sans-serif;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+  }
+
+  .pantalla-en-construccion__cerrar:hover,
+  .pantalla-en-construccion__cerrar:focus-visible {
+    background: #c62828;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 600px) {
+    .pantalla-en-construccion { padding: 12px; }
+    .pantalla-en-construccion__imagen { max-height: calc(100vh - 24px); }
+    .pantalla-en-construccion__cerrar { top: 8px; right: 8px; }
+  }
+</style>
