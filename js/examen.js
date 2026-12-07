@@ -1,1143 +1,326 @@
-// ============================================================
-// ANTALVAC - EXAMEN
-// Test Permiso B · Normativa general
-// ============================================================
+/*
+ * AntalVac - Test de práctica conectado al banco de preguntas.
+ * El banco banco_preguntas.js debe cargarse antes que este archivo.
+ *
+ * Ajustes rápidos:
+ *   NUM_PREGUNTAS_TEST: preguntas aleatorias por intento.
+ *   DURACION_SEGUNDOS: duración del test.
+ *   MINIMO_APTO: número mínimo de aciertos.
+ */
+let cantidadPreguntasTest = 25;
+let DURACION_SEGUNDOS = 15 * 60;
+const PORCENTAJE_MINIMO_APTO = 0.70; // 70 % de aciertos para esta práctica.
 
-const DURACION_SEGUNDOS = 15 * 60;
-const MINIMO_APTO = 7;
+if (!Array.isArray(bancoPreguntas) || bancoPreguntas.length === 0) {
+    throw new Error("No se ha cargado el banco de preguntas. Comprueba la ruta de banco_preguntas.js.");
+}
 
-// ============================================================
-// PREGUNTAS
-// ============================================================
-
-const preguntas = [
-    {
-        pregunta: "¿Qué indica una señal de STOP?",
-        opciones: [
-            "Que debemos reducir la velocidad.",
-            "Que debemos detenernos obligatoriamente.",
-            "Que tenemos prioridad."
-        ],
-        correcta: 1,
-        explicacion: "La señal de STOP obliga a detenerse antes de continuar."
-    },
-    {
-        pregunta: "¿Qué debe hacer el conductor antes de realizar una maniobra?",
-        opciones: [
-            "Comprobar que puede realizarla sin peligro.",
-            "Acelerar para realizarla rápidamente.",
-            "Avisar únicamente al vehículo que circula detrás."
-        ],
-        correcta: 0,
-        explicacion: "Antes de cualquier maniobra debemos comprobar que puede realizarse con seguridad."
-    },
-    {
-        pregunta: "Como norma general, ¿por qué lado de la calzada deben circular los vehículos?",
-        opciones: [
-            "Por el lado derecho.",
-            "Por el centro.",
-            "Por el lado izquierdo."
-        ],
-        correcta: 0,
-        explicacion: "En España se circula normalmente por el lado derecho de la calzada."
-    },
-    {
-        pregunta: "¿Qué debe hacer un conductor ante un semáforo en rojo?",
-        opciones: [
-            "Continuar si no viene ningún vehículo.",
-            "Detenerse.",
-            "Reducir la velocidad y continuar."
-        ],
-        correcta: 1,
-        explicacion: "La luz roja obliga a detenerse."
-    },
-    {
-        pregunta: "¿Quién debe utilizar el cinturón de seguridad?",
-        opciones: [
-            "Solo el conductor.",
-            "Los ocupantes obligados a utilizarlo.",
-            "Solo los pasajeros de los asientos delanteros."
-        ],
-        correcta: 1,
-        explicacion: "El cinturón debe utilizarse por los ocupantes en los casos establecidos por la normativa."
-    },
-    {
-        pregunta: "Ante un paso para peatones debidamente señalizado, el conductor debe:",
-        opciones: [
-            "Aumentar la velocidad para pasar antes.",
-            "Ceder el paso a los peatones que estén cruzando o vayan a cruzar.",
-            "Tocar el claxon para avisar."
-        ],
-        correcta: 1,
-        explicacion: "Los conductores deben ceder el paso a los peatones en los pasos destinados a ellos cuando corresponda."
-    },
-    {
-        pregunta: "¿Cuál es una medida adecuada para combatir la fatiga durante la conducción?",
-        opciones: [
-            "Aumentar la velocidad.",
-            "Abrir la ventanilla y continuar sin parar.",
-            "Realizar descansos adecuados."
-        ],
-        correcta: 2,
-        explicacion: "Ante la fatiga, lo adecuado es detenerse y descansar."
-    },
-    {
-        pregunta: "Antes de cambiar de carril, el conductor debe:",
-        opciones: [
-            "Comprobar que puede hacerlo con seguridad y señalizar la maniobra.",
-            "Cambiar directamente si el carril está ocupado.",
-            "Frenar bruscamente."
-        ],
-        correcta: 0,
-        explicacion: "El cambio de carril debe realizarse de forma segura y señalizando adecuadamente."
-    },
-    {
-        pregunta: "Cuando llueve intensamente, ¿qué debe hacer el conductor?",
-        opciones: [
-            "Aumentar la velocidad para salir antes de la zona de lluvia.",
-            "Adaptar la velocidad a las condiciones y aumentar la precaución.",
-            "Circular pegado al vehículo precedente."
-        ],
-        correcta: 1,
-        explicacion: "La lluvia puede reducir la visibilidad y la adherencia, por lo que debemos adaptar la conducción."
-    },
-    {
-        pregunta: "Una señal de prohibición de adelantar significa que:",
-        opciones: [
-            "Solo está prohibido adelantar a vehículos pesados.",
-            "Está prohibido adelantar en el tramo señalizado.",
-            "Se puede adelantar si se hace rápidamente."
-        ],
-        correcta: 1,
-        explicacion: "La señal prohíbe realizar adelantamientos en el tramo afectado."
-    }
-];
-
-// ============================================================
-// VARIABLES
-// ============================================================
-
+let preguntas = [];
 let preguntaActual = 0;
-let respuestasUsuario = Array(preguntas.length).fill(null);
-
+let respuestasUsuario = [];
 let segundosRestantes = DURACION_SEGUNDOS;
 let temporizador = null;
-
 let examenFinalizado = false;
-let guardandoResultado = false;
+let instanteInicio = null;
 
-let usuarioActual = null;
+const pantallaConfiguracion = document.getElementById("pantalla-configuracion");
+const selectorCantidad = document.getElementById("cantidad-preguntas");
+const textoConfiguracion = document.getElementById("texto-configuracion");
+const btnComenzar = document.getElementById("btn-comenzar");
+const btnCambiarTest = document.getElementById("btn-cambiar-test");
+const pantallaExamen = document.getElementById("pantalla-examen");
+const pantallaResultado = document.getElementById("pantalla-resultado");
+const numeroPregunta = document.getElementById("numero-pregunta");
+const textoPregunta = document.getElementById("texto-pregunta");
+const respuestas = document.getElementById("respuestas");
+const preguntaActualTexto = document.getElementById("pregunta-actual-texto");
+const barraProgreso = document.getElementById("barra-progreso");
+const navegadorPreguntas = document.getElementById("navegador-preguntas");
+const cronometro = document.getElementById("cronometro");
+const barraTiempo = document.getElementById("barra-tiempo");
+const cronometroCard = document.getElementById("cronometro-card");
+const btnAnterior = document.getElementById("btn-anterior");
+const btnSiguiente = document.getElementById("btn-siguiente");
+const btnFinalizar = document.getElementById("btn-finalizar");
+const btnRepetir = document.getElementById("btn-repetir");
 
-// ============================================================
-// ELEMENTOS DEL HTML
-// ============================================================
-
-const pantallaExamen =
-    document.getElementById("pantalla-examen");
-
-const pantallaResultado =
-    document.getElementById("pantalla-resultado");
-
-const textoPregunta =
-    document.getElementById("texto-pregunta");
-
-const respuestasContainer =
-    document.getElementById("respuestas");
-
-const numeroPregunta =
-    document.getElementById("numero-pregunta");
-
-const preguntaActualTexto =
-    document.getElementById("pregunta-actual-texto");
-
-const barraProgreso =
-    document.getElementById("barra-progreso");
-
-const cronometro =
-    document.getElementById("cronometro");
-
-const barraTiempo =
-    document.getElementById("barra-tiempo");
-
-const navegadorPreguntas =
-    document.getElementById("navegador-preguntas");
-
-const btnAnterior =
-    document.getElementById("btn-anterior");
-
-const btnSiguiente =
-    document.getElementById("btn-siguiente");
-
-const btnFinalizar =
-    document.getElementById("btn-finalizar");
-
-const btnRepetir =
-    document.getElementById("btn-repetir");
-
-const nombreAlumno =
-    document.getElementById("nombre-alumno");
-
-const resultadoTitulo =
-    document.getElementById("resultado-titulo");
-
-const resultadoIcono =
-    document.getElementById("resultado-icono");
-
-const resultadoAciertos =
-    document.getElementById("resultado-aciertos");
-
-const resultadoPorcentaje =
-    document.getElementById("resultado-porcentaje");
-
-const resultadoTiempo =
-    document.getElementById("resultado-tiempo");
-
-const revision =
-    document.getElementById("revision");
-
-const resultadoCard =
-    document.querySelector(".resultado-card");
-
-// ============================================================
-// COMPROBAR SESIÓN
-// ============================================================
-
-async function iniciarExamenSeguro() {
-
-    try {
-
-        if (typeof cliente === "undefined") {
-
-            console.error(
-                "No se ha encontrado el cliente de Supabase."
-            );
-
-            window.location.href = "login.html";
-
-            return;
-        }
-
-        const {
-            data,
-            error
-        } = await cliente.auth.getSession();
-
-        if (error) {
-
-            console.error(
-                "Error comprobando la sesión:",
-                error
-            );
-
-            window.location.href = "login.html";
-
-            return;
-        }
-
-        if (!data.session) {
-
-            window.location.href = "login.html";
-
-            return;
-        }
-
-        usuarioActual =
-            data.session.user;
-
-        const nombre =
-            usuarioActual.user_metadata?.full_name ||
-            usuarioActual.user_metadata?.name ||
-            "Alumno";
-
-        if (nombreAlumno) {
-
-            nombreAlumno.textContent =
-                nombre;
-        }
-
-        actualizarCronometro();
-        mostrarPregunta();
-        iniciarCronometro();
-
-    } catch (error) {
-
-        console.error(
-            "Error iniciando el examen:",
-            error
-        );
-
-        window.location.href =
-            "login.html";
+function mezclarCopia(lista) {
+    const copia = [...lista];
+    for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
     }
+    return copia;
 }
 
-// ============================================================
-// MOSTRAR PREGUNTA
-// ============================================================
+function calcularMinimoApto(cantidad) {
+    return Math.ceil(cantidad * PORCENTAJE_MINIMO_APTO);
+}
+
+function calcularDuracion(cantidad) {
+    // 30 segundos por pregunta, con un mínimo de 15 minutos.
+    return Math.max(15 * 60, cantidad * 30);
+}
+
+function actualizarResumenConfiguracion() {
+    const cantidad = Number(selectorCantidad.value);
+    const duracion = calcularDuracion(cantidad);
+    const minutos = Math.round(duracion / 60);
+    const minimo = calcularMinimoApto(cantidad);
+    textoConfiguracion.textContent =
+        `El test tendrá ${cantidad} preguntas, aproximadamente ${minutos} minutos y necesitarás ${minimo} aciertos (${Math.round(PORCENTAJE_MINIMO_APTO * 100)} %) para superarlo.`;
+}
+
+function prepararPreguntas() {
+    const cantidadSolicitada = Number(selectorCantidad.value);
+    cantidadPreguntasTest = Math.min(cantidadSolicitada, bancoPreguntas.length);
+    DURACION_SEGUNDOS = calcularDuracion(cantidadPreguntasTest);
+    preguntas = mezclarCopia(bancoPreguntas).slice(0, cantidadPreguntasTest);
+    preguntaActual = 0;
+    respuestasUsuario = Array(preguntas.length).fill(null);
+    segundosRestantes = DURACION_SEGUNDOS;
+    examenFinalizado = false;
+    instanteInicio = Date.now();
+
+    const criterio = document.querySelector(".criterio strong");
+    if (criterio) criterio.textContent = `${calcularMinimoApto(preguntas.length)} aciertos de ${preguntas.length}`;
+    const textoProgreso = document.getElementById("pregunta-actual-texto");
+    if (textoProgreso) textoProgreso.textContent = `Pregunta 1 de ${preguntas.length}`;
+    const etiquetaTiempo = document.querySelector(".cronometro-card small");
+    if (etiquetaTiempo) etiquetaTiempo.textContent = `El test finalizará automáticamente al llegar a 00:00. Duración: ${Math.round(DURACION_SEGUNDOS / 60)} minutos.`;
+}
 
 function mostrarPregunta() {
+    const pregunta = preguntas[preguntaActual];
+    if (!pregunta) return;
 
-    const pregunta =
-        preguntas[preguntaActual];
+    numeroPregunta.textContent = String(preguntaActual + 1);
+    preguntaActualTexto.textContent = `Pregunta ${preguntaActual + 1} de ${preguntas.length}`;
+    textoPregunta.textContent = pregunta.pregunta;
+    barraProgreso.style.width = `${((preguntaActual + 1) / preguntas.length) * 100}%`;
 
-    numeroPregunta.textContent =
-        preguntaActual + 1;
+    respuestas.replaceChildren();
+    pregunta.respuestas.forEach((texto, indice) => {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "respuesta";
+        boton.setAttribute("role", "radio");
+        boton.setAttribute("aria-checked", respuestasUsuario[preguntaActual] === indice ? "true" : "false");
 
-    preguntaActualTexto.textContent =
-        `Pregunta ${preguntaActual + 1} de ${preguntas.length}`;
+        const circulo = document.createElement("span");
+        circulo.className = "respuesta-radio";
+        circulo.setAttribute("aria-hidden", "true");
 
-    textoPregunta.textContent =
-        pregunta.pregunta;
+        const letra = document.createElement("span");
+        letra.className = "respuesta-letra";
+        letra.textContent = String.fromCharCode(65 + indice);
 
-    respuestasContainer.innerHTML =
-        "";
+        const textoRespuesta = document.createElement("span");
+        textoRespuesta.className = "respuesta-texto";
+        textoRespuesta.textContent = texto;
 
-    pregunta.opciones.forEach(
-        (opcion, indice) => {
+        boton.append(circulo, letra, textoRespuesta);
+        if (respuestasUsuario[preguntaActual] === indice) boton.classList.add("seleccionada");
+        boton.addEventListener("click", () => seleccionarRespuesta(indice));
+        respuestas.appendChild(boton);
+    });
 
-            const boton =
-                document.createElement("button");
-
-            boton.type =
-                "button";
-
-            boton.className =
-                "respuesta";
-
-            boton.innerHTML = `
-                <span class="respuesta-radio"></span>
-                <span class="respuesta-letra">
-                    ${String.fromCharCode(65 + indice)}
-                </span>
-                <span class="respuesta-texto">
-                    ${opcion}
-                </span>
-            `;
-
-            if (
-                respuestasUsuario[preguntaActual] ===
-                indice
-            ) {
-
-                boton.classList.add(
-                    "seleccionada"
-                );
-            }
-
-            boton.addEventListener(
-                "click",
-                () => seleccionarRespuesta(indice)
-            );
-
-            respuestasContainer.appendChild(
-                boton
-            );
-        }
-    );
-
-    actualizarNavegacion();
-    actualizarProgreso();
-    actualizarNavegadorPreguntas();
+    btnAnterior.disabled = preguntaActual === 0;
+    btnSiguiente.textContent = preguntaActual === preguntas.length - 1 ? "Ver resultado →" : "Siguiente →";
+    actualizarNavegador();
 }
 
-// ============================================================
-// SELECCIONAR RESPUESTA
-// ============================================================
-
 function seleccionarRespuesta(indice) {
-
-    if (examenFinalizado) {
-        return;
-    }
-
-    respuestasUsuario[preguntaActual] =
-        indice;
-
+    if (examenFinalizado) return;
+    respuestasUsuario[preguntaActual] = indice;
     mostrarPregunta();
 }
 
-// ============================================================
-// NAVEGACIÓN
-// ============================================================
-
-function actualizarNavegacion() {
-
-    btnAnterior.disabled =
-        preguntaActual === 0;
-
-    if (
-        preguntaActual ===
-        preguntas.length - 1
-    ) {
-
-        btnSiguiente.classList.add(
-            "oculto"
-        );
-
-        btnFinalizar.classList.remove(
-            "oculto"
-        );
-
-    } else {
-
-        btnSiguiente.classList.remove(
-            "oculto"
-        );
-
-        btnFinalizar.classList.add(
-            "oculto"
-        );
-    }
+function actualizarNavegador() {
+    navegadorPreguntas.replaceChildren();
+    preguntas.forEach((_, indice) => {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "nav-pregunta";
+        boton.textContent = String(indice + 1);
+        boton.setAttribute("aria-label", `Ir a la pregunta ${indice + 1}`);
+        if (indice === preguntaActual) boton.classList.add("actual");
+        if (respuestasUsuario[indice] !== null) boton.classList.add("respondida");
+        boton.addEventListener("click", () => {
+            if (examenFinalizado) return;
+            preguntaActual = indice;
+            mostrarPregunta();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        navegadorPreguntas.appendChild(boton);
+    });
 }
 
-function siguientePregunta() {
-
-    if (examenFinalizado) {
-        return;
-    }
-
-    if (
-        preguntaActual <
-        preguntas.length - 1
-    ) {
-
-        preguntaActual++;
-
-        mostrarPregunta();
-    }
-}
-
-function anteriorPregunta() {
-
-    if (examenFinalizado) {
-        return;
-    }
-
-    if (preguntaActual > 0) {
-
-        preguntaActual--;
-
-        mostrarPregunta();
-    }
-}
-
-// ============================================================
-// NAVEGADOR DE PREGUNTAS
-// ============================================================
-
-function actualizarNavegadorPreguntas() {
-
-    if (!navegadorPreguntas) {
-        return;
-    }
-
-    navegadorPreguntas.innerHTML =
-        "";
-
-    preguntas.forEach(
-        (_, indice) => {
-
-            const boton =
-                document.createElement("button");
-
-            boton.type =
-                "button";
-
-            boton.className =
-                "nav-pregunta";
-
-            boton.textContent =
-                indice + 1;
-
-            if (
-                indice === preguntaActual
-            ) {
-
-                boton.classList.add(
-                    "actual"
-                );
-            }
-
-            if (
-                respuestasUsuario[indice] !==
-                null
-            ) {
-
-                boton.classList.add(
-                    "respondida"
-                );
-            }
-
-            boton.addEventListener(
-                "click",
-                () => {
-
-                    if (examenFinalizado) {
-                        return;
-                    }
-
-                    preguntaActual =
-                        indice;
-
-                    mostrarPregunta();
-                }
-            );
-
-            navegadorPreguntas.appendChild(
-                boton
-            );
-        }
-    );
-}
-
-// ============================================================
-// PROGRESO
-// ============================================================
-
-function actualizarProgreso() {
-
-    const respondidas =
-        respuestasUsuario.filter(
-            respuesta =>
-                respuesta !== null
-        ).length;
-
-    const porcentaje =
-        (respondidas / preguntas.length) * 100;
-
-    if (barraProgreso) {
-
-        barraProgreso.style.width =
-            `${porcentaje}%`;
-    }
-}
-
-// ============================================================
-// CRONÓMETRO
-// ============================================================
-
-function iniciarCronometro() {
-
-    clearInterval(
-        temporizador
-    );
-
-    temporizador =
-        setInterval(() => {
-
-            if (examenFinalizado) {
-
-                clearInterval(
-                    temporizador
-                );
-
-                return;
-            }
-
-            segundosRestantes--;
-
-            actualizarCronometro();
-
-            if (
-                segundosRestantes <= 0
-            ) {
-
-                segundosRestantes =
-                    0;
-
-                actualizarCronometro();
-
-                finalizarExamen(true);
-            }
-
-        }, 1000);
+function formatearTiempo(segundos) {
+    const valor = Math.max(0, segundos);
+    const minutos = Math.floor(valor / 60).toString().padStart(2, "0");
+    const segundosLocal = (valor % 60).toString().padStart(2, "0");
+    return `${minutos}:${segundosLocal}`;
 }
 
 function actualizarCronometro() {
-
-    const minutos =
-        Math.floor(
-            segundosRestantes / 60
-        );
-
-    const segundos =
-        segundosRestantes % 60;
-
-    const minutosTexto =
-        String(minutos).padStart(
-            2,
-            "0"
-        );
-
-    const segundosTexto =
-        String(segundos).padStart(
-            2,
-            "0"
-        );
-
-    if (cronometro) {
-
-        cronometro.textContent =
-            `${minutosTexto}:${segundosTexto}`;
-
-        cronometro.classList.remove(
-            "urgente"
-        );
-
-        if (
-            segundosRestantes <= 60
-        ) {
-
-            cronometro.classList.add(
-                "urgente"
-            );
-        }
-    }
-
-    if (barraTiempo) {
-
-        const porcentaje =
-            (
-                segundosRestantes /
-                DURACION_SEGUNDOS
-            ) * 100;
-
-        barraTiempo.style.width =
-            `${porcentaje}%`;
-    }
+    cronometro.textContent = formatearTiempo(segundosRestantes);
+    barraTiempo.style.width = `${(segundosRestantes / DURACION_SEGUNDOS) * 100}%`;
+    cronometroCard.classList.toggle("urgente", segundosRestantes <= 60);
 }
 
-// ============================================================
-// FINALIZAR
-// ============================================================
+function iniciarCronometro() {
+    clearInterval(temporizador);
+    temporizador = setInterval(() => {
+        if (segundosRestantes <= 0) {
+            clearInterval(temporizador);
+            finalizarExamen(true);
+            return;
+        }
+        segundosRestantes--;
+        actualizarCronometro();
+    }, 1000);
+}
 
-async function finalizarExamen(
-    automatico = false
-) {
+function añadirLineaRevision(contenedor, clase, texto) {
+    const linea = document.createElement("div");
+    linea.className = `revision-respuesta ${clase}`;
+    linea.textContent = texto;
+    contenedor.appendChild(linea);
+}
 
-    if (
-        examenFinalizado ||
-        guardandoResultado
-    ) {
+function finalizarExamen(automatico = false) {
+    if (examenFinalizado) return;
 
-        return;
+    const sinResponder = respuestasUsuario.filter(respuesta => respuesta === null).length;
+    if (!automatico && sinResponder > 0) {
+        const confirmar = window.confirm(`Todavía tienes ${sinResponder} pregunta(s) sin responder. ¿Quieres finalizar el test?`);
+        if (!confirmar) return;
     }
 
-    examenFinalizado =
-        true;
-
-    clearInterval(
-        temporizador
-    );
-
-    const tiempoEmpleado =
-        DURACION_SEGUNDOS -
-        segundosRestantes;
+    examenFinalizado = true;
+    clearInterval(temporizador);
 
     let aciertos = 0;
+    preguntas.forEach((pregunta, indice) => {
+        if (respuestasUsuario[indice] === pregunta.correcta) aciertos++;
+    });
 
-    preguntas.forEach(
-        (pregunta, indice) => {
+    const porcentaje = Math.round((aciertos / preguntas.length) * 100);
+    const tiempoEmpleado = Math.max(0, Math.floor((Date.now() - instanteInicio) / 1000));
+    const minimoApto = calcularMinimoApto(preguntas.length);
+    const apto = aciertos >= minimoApto;
 
-            if (
-                respuestasUsuario[indice] ===
-                pregunta.correcta
-            ) {
+    document.getElementById("resultado-icono").textContent = apto ? "✓" : "×";
+    document.getElementById("resultado-titulo").textContent = apto ? "APTO" : "NO APTO";
+    document.getElementById("resultado-subtitulo").textContent = automatico
+        ? "El tiempo se ha agotado y el test se ha corregido automáticamente."
+        : apto ? "Has superado el test de práctica." : "No has alcanzado el mínimo de aciertos en esta práctica.";
+    document.getElementById("resultado-aciertos").textContent = `${aciertos} / ${preguntas.length}`;
+    document.getElementById("resultado-porcentaje").textContent = `${porcentaje} %`;
+    document.getElementById("resultado-tiempo").textContent = formatearTiempo(tiempoEmpleado);
+    const criterioResultado = document.querySelector(".criterio strong");
+    if (criterioResultado) criterioResultado.textContent = `${minimoApto} aciertos de ${preguntas.length}`;
 
-                aciertos++;
-            }
+    const resultadoCard = document.querySelector(".resultado-card");
+    resultadoCard.classList.toggle("no-apto", !apto);
+
+    const revision = document.getElementById("revision");
+    revision.replaceChildren();
+    preguntas.forEach((pregunta, indice) => {
+        const respuestaUsuario = respuestasUsuario[indice];
+        const correcta = respuestaUsuario === pregunta.correcta;
+
+        const item = document.createElement("article");
+        item.className = "revision-item";
+
+        const titulo = document.createElement("div");
+        titulo.className = "revision-pregunta";
+        titulo.textContent = `${indice + 1}. ${pregunta.pregunta}`;
+        item.appendChild(titulo);
+
+        const respuestaTexto = respuestaUsuario === null
+            ? "Sin responder"
+            : `${String.fromCharCode(65 + respuestaUsuario)}. ${pregunta.respuestas[respuestaUsuario]}`;
+        añadirLineaRevision(item, correcta ? "correcta" : "incorrecta", `${correcta ? "✓" : "✗"} Tu respuesta: ${respuestaTexto}`);
+
+        if (!correcta) {
+            const correctaTexto = `${String.fromCharCode(65 + pregunta.correcta)}. ${pregunta.respuestas[pregunta.correcta]}`;
+            añadirLineaRevision(item, "correcta", `✓ Respuesta correcta: ${correctaTexto}`);
         }
-    );
 
-    const porcentaje =
-        Math.round(
-            (
-                aciertos /
-                preguntas.length
-            ) * 100
-        );
-
-    const apto =
-        aciertos >= MINIMO_APTO;
-
-    mostrarResultado(
-        aciertos,
-        porcentaje,
-        tiempoEmpleado,
-        apto,
-        automatico
-    );
-
-    guardandoResultado =
-        true;
-
-    mostrarEstadoGuardado(
-        "💾 Guardando resultado..."
-    );
-
-    if (btnRepetir) {
-
-        btnRepetir.disabled =
-            true;
-    }
-
-    try {
-
-        await guardarResultado(
-            aciertos,
-            porcentaje,
-            tiempoEmpleado,
-            apto
-        );
-
-        mostrarEstadoGuardado(
-            "✅ Resultado guardado en tu historial."
-        );
-
-    } catch (error) {
-
-        console.error(
-            "Error guardando el resultado:",
-            error
-        );
-
-        mostrarEstadoGuardado(
-            "⚠️ El resultado se ha calculado, pero no se ha podido guardar en tu historial."
-        );
-
-    } finally {
-
-        guardandoResultado =
-            false;
-
-        if (btnRepetir) {
-
-            btnRepetir.disabled =
-                false;
+        if (pregunta.explicacion) {
+            const explicacion = document.createElement("div");
+            explicacion.className = "revision-explicacion";
+            explicacion.textContent = pregunta.explicacion;
+            item.appendChild(explicacion);
         }
-    }
-}
 
-// ============================================================
-// GUARDAR EN SUPABASE
-// ============================================================
-
-async function guardarResultado(
-    aciertos,
-    porcentaje,
-    tiempoEmpleado,
-    apto
-) {
-
-    if (!usuarioActual) {
-
-        throw new Error(
-            "No hay una sesión de alumno activa."
-        );
-    }
-
-    // --------------------------------------------------------
-    // GUARDAR INTENTO
-    // --------------------------------------------------------
-
-    const {
-        data: intento,
-        error: intentoError
-    } = await cliente
-        .from("attempts")
-        .insert({
-            user_id:
-                usuarioActual.id,
-
-            test_name:
-                "Test Permiso B · Normativa general",
-
-            total_questions:
-                preguntas.length,
-
-            correct_answers:
-                aciertos,
-
-            percentage:
-                porcentaje,
-
-            passed:
-                apto,
-
-            elapsed_seconds:
-                tiempoEmpleado
-        })
-        .select("id")
-        .single();
-
-    if (intentoError) {
-
-        throw intentoError;
-    }
-
-    if (
-        !intento ||
-        !intento.id
-    ) {
-
-        throw new Error(
-            "Supabase no devolvió el identificador del intento."
-        );
-    }
-
-    // --------------------------------------------------------
-    // GUARDAR RESPUESTAS
-    // --------------------------------------------------------
-
-    const respuestas =
-        preguntas.map(
-            (pregunta, indice) => {
-
-                const seleccion =
-                    respuestasUsuario[indice];
-
-                return {
-
-                    attempt_id:
-                        intento.id,
-
-                    question_id:
-                        String(indice + 1),
-
-                    selected_option:
-                        seleccion,
-
-                    is_correct:
-                        seleccion ===
-                        pregunta.correcta
-                };
-            }
-        );
-
-    const {
-        error: respuestasError
-    } = await cliente
-        .from("attempt_answers")
-        .insert(respuestas);
-
-    if (respuestasError) {
-
-        throw respuestasError;
-    }
-}
-
-// ============================================================
-// RESULTADO
-// ============================================================
-
-function mostrarResultado(
-    aciertos,
-    porcentaje,
-    tiempoEmpleado,
-    apto,
-    automatico
-) {
-
-    pantallaExamen.classList.add(
-        "oculto"
-    );
-
-    pantallaResultado.classList.remove(
-        "oculto"
-    );
-
-    if (resultadoTitulo) {
-
-        resultadoTitulo.textContent =
-            apto
-                ? "APTO"
-                : "NO APTO";
-    }
-
-    if (resultadoIcono) {
-
-        resultadoIcono.textContent =
-            apto
-                ? "✓"
-                : "✗";
-    }
-
-    if (resultadoCard) {
-
-        resultadoCard.classList.remove(
-            "apto",
-            "no-apto"
-        );
-
-        resultadoCard.classList.add(
-            apto
-                ? "apto"
-                : "no-apto"
-        );
-    }
-
-    if (resultadoAciertos) {
-
-        resultadoAciertos.textContent =
-            `${aciertos} / ${preguntas.length}`;
-    }
-
-    if (resultadoPorcentaje) {
-
-        resultadoPorcentaje.textContent =
-            `${porcentaje} %`;
-    }
-
-    if (resultadoTiempo) {
-
-        resultadoTiempo.textContent =
-            formatearTiempo(
-                tiempoEmpleado
-            );
-    }
-
-    if (automatico) {
-
-        const aviso =
-            document.createElement("p");
-
-        aviso.className =
-            "aviso-tiempo";
-
-        aviso.textContent =
-            "⏱️ El tiempo ha terminado. El examen se ha corregido automáticamente.";
-
-        if (resultadoCard) {
-
-            resultadoCard.appendChild(
-                aviso
-            );
+        if (pregunta.codigo) {
+            const codigo = document.createElement("small");
+            codigo.className = "revision-codigo";
+            codigo.textContent = `Código: ${pregunta.codigo}`;
+            item.appendChild(codigo);
         }
-    }
+        revision.appendChild(item);
+    });
 
-    mostrarRevision();
+    pantallaExamen.classList.add("oculto");
+    pantallaResultado.classList.remove("oculto");
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// ============================================================
-// ESTADO DEL GUARDADO
-// ============================================================
-
-function mostrarEstadoGuardado(
-    mensaje
-) {
-
-    let elemento =
-        document.getElementById(
-            "estado-guardado"
-        );
-
-    if (!elemento) {
-
-        elemento =
-            document.createElement("p");
-
-        elemento.id =
-            "estado-guardado";
-
-        elemento.style.marginTop =
-            "15px";
-
-        elemento.style.fontWeight =
-            "600";
-
-        if (resultadoCard) {
-
-            resultadoCard.appendChild(
-                elemento
-            );
-        }
-    }
-
-    elemento.textContent =
-        mensaje;
-}
-
-// ============================================================
-// REVISIÓN
-// ============================================================
-
-function mostrarRevision() {
-
-    if (!revision) {
-        return;
-    }
-
-    revision.innerHTML =
-        "";
-
-    preguntas.forEach(
-        (pregunta, indice) => {
-
-            const seleccion =
-                respuestasUsuario[indice];
-
-            const correcta =
-                seleccion ===
-                pregunta.correcta;
-
-            const bloque =
-                document.createElement("div");
-
-            bloque.className =
-                "revision-item";
-
-            const respuestaAlumno =
-                seleccion === null
-                    ? "Sin responder"
-                    : `${String.fromCharCode(65 + seleccion)}. ${pregunta.opciones[seleccion]}`;
-
-            const respuestaCorrecta =
-                `${String.fromCharCode(65 + pregunta.correcta)}. ${pregunta.opciones[pregunta.correcta]}`;
-
-            bloque.innerHTML = `
-                <div class="revision-pregunta">
-                    ${indice + 1}. ${pregunta.pregunta}
-                </div>
-
-                <div class="revision-respuesta ${
-                    correcta
-                        ? "correcta"
-                        : "incorrecta"
-                }">
-                    <strong>Tu respuesta:</strong>
-                    ${respuestaAlumno}
-                </div>
-
-                <div class="revision-respuesta correcta">
-                    <strong>Respuesta correcta:</strong>
-                    ${respuestaCorrecta}
-                </div>
-
-                <div class="revision-explicacion">
-                    ${pregunta.explicacion}
-                </div>
-            `;
-
-            revision.appendChild(
-                bloque
-            );
-        }
-    );
-}
-
-// ============================================================
-// FORMATO TIEMPO
-// ============================================================
-
-function formatearTiempo(
-    segundosTotales
-) {
-
-    const minutos =
-        Math.floor(
-            segundosTotales / 60
-        );
-
-    const segundos =
-        segundosTotales % 60;
-
-    return (
-        String(minutos).padStart(2, "0")
-        + ":" +
-        String(segundos).padStart(2, "0")
-    );
-}
-
-// ============================================================
-// REPETIR
-// ============================================================
-
-function reiniciarExamen() {
-
-    clearInterval(
-        temporizador
-    );
-
-    preguntaActual =
-        0;
-
-    respuestasUsuario =
-        Array(
-            preguntas.length
-        ).fill(null);
-
-    segundosRestantes =
-        DURACION_SEGUNDOS;
-
-    examenFinalizado =
-        false;
-
-    guardandoResultado =
-        false;
-
-    const estado =
-        document.getElementById(
-            "estado-guardado"
-        );
-
-    if (estado) {
-        estado.remove();
-    }
-
-    document
-        .querySelectorAll(
-            ".aviso-tiempo"
-        )
-        .forEach(
-            elemento =>
-                elemento.remove()
-        );
-
-    pantallaResultado.classList.add(
-        "oculto"
-    );
-
-    pantallaExamen.classList.remove(
-        "oculto"
-    );
-
-    if (btnRepetir) {
-
-        btnRepetir.disabled =
-            false;
-    }
-
+function iniciarExamen() {
+    prepararPreguntas();
+    pantallaConfiguracion.classList.add("oculto");
+    pantallaResultado.classList.add("oculto");
+    pantallaExamen.classList.remove("oculto");
     actualizarCronometro();
     mostrarPregunta();
     iniciarCronometro();
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// ============================================================
-// EVENTOS
-// ============================================================
+function reiniciarExamen() {
+    iniciarExamen();
+}
 
-btnAnterior.addEventListener(
-    "click",
-    anteriorPregunta
-);
+function volverAConfiguracion() {
+    clearInterval(temporizador);
+    examenFinalizado = true;
+    pantallaResultado.classList.add("oculto");
+    pantallaExamen.classList.add("oculto");
+    pantallaConfiguracion.classList.remove("oculto");
+    actualizarResumenConfiguracion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-btnSiguiente.addEventListener(
-    "click",
-    siguientePregunta
-);
+btnAnterior.addEventListener("click", () => {
+    if (!examenFinalizado && preguntaActual > 0) {
+        preguntaActual--;
+        mostrarPregunta();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+});
 
-btnFinalizar.addEventListener(
-    "click",
-    () => finalizarExamen(false)
-);
+btnSiguiente.addEventListener("click", () => {
+    if (examenFinalizado) return;
+    if (preguntaActual < preguntas.length - 1) {
+        preguntaActual++;
+        mostrarPregunta();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+        finalizarExamen();
+    }
+});
 
-btnRepetir.addEventListener(
-    "click",
-    reiniciarExamen
-);
+btnFinalizar.addEventListener("click", () => finalizarExamen(false));
+btnRepetir.addEventListener("click", reiniciarExamen);
+btnCambiarTest.addEventListener("click", volverAConfiguracion);
+selectorCantidad.addEventListener("change", actualizarResumenConfiguracion);
+btnComenzar.addEventListener("click", iniciarExamen);
 
-// ============================================================
-// ARRANCAR
-// ============================================================
-
-iniciarExamenSeguro();
+// Al entrar en la página, el alumno elige primero el tamaño del test.
+pantallaExamen.classList.add("oculto");
+pantallaResultado.classList.add("oculto");
+actualizarResumenConfiguracion();
