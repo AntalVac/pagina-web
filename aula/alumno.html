@@ -129,26 +129,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 
-<script>
-
-const SUPABASE_URL =
-  "https://bswzelbrwcbkppteegpf.supabase.co";
-
-/*
- * IMPORTANTE:
- * Copia aquí EXACTAMENTE la misma clave publishable
- * que ya tienes en aula/login.html.
- *
- * No utilices una service_role ni una secret key.
- */
-const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_TZmtWigR5f2DVq-cyU_JPg_GywEho69";
-
-
-const cliente = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+<!-- Conexión compartida al proyecto Supabase de pruebas -->
+<script src="../js/supabase-config.js"></script>
 
 
 /* =====================================================
