@@ -135,24 +135,10 @@
 <!-- Biblioteca oficial -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+/* La conexión Supabase se carga desde
+   ../js/supabase-config.js */
+<script src="../js/supabase-config.js"></script>
 <script>
-/* ==========================================================
-   CONFIGURACIÓN DEL AULA VIRTUAL
-   ========================================================== */
-
-const SUPABASE_URL =
-  "https://bswzelbrwcbkppteegpf.supabase.co";
-
-const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_TZmtWigR5f2DVq-cyU_JPg_GywEho69";
-
-
-/* Cliente */
-const cliente = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
-
 
 /* ==========================================================
    ELEMENTOS
