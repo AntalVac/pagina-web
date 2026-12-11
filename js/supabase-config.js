@@ -1,9 +1,8 @@
-// Configuración Supabase de AntalVac
-const SUPABASE_URL = "https://bswzelbrwcbkppteegpf.supabase.co";
+// Configuración Supabase de AntalVac - PRUEBAS
 
-// IMPORTANTE:
+const SUPABASE_URL = "https://moyclmsxsqiecvhaskzt.supabase.co";
 
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_TZmtWigR5f2DVq-cyU_JPg_GywEho69";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_S-2I9wRj5Vtbg0tVL8WAtw_PwVKLcf-";
 
 const cliente = window.supabase.createClient(
     SUPABASE_URL,
