@@ -230,31 +230,51 @@ async function cargarAula() {
     session.user;
 
 
-  /* ===================================================
-     OBTENER PERFIL
-     =================================================== */
+/* ===================================================
+   OBTENER O CREAR PERFIL DEL ALUMNO
+   =================================================== */
 
-  let nombre =
-    usuario.user_metadata?.full_name
-    || "Alumno";
+let nombre =
+  usuario.user_metadata?.full_name?.trim()
+  || "Alumno";
 
+const {
+  data: perfil,
+  error: perfilError
+} = await cliente
+  .from("profiles")
+  .select("full_name")
+  .eq("id", usuario.id)
+  .maybeSingle();
 
-  const {
-    data: perfil,
-    error: perfilError
-  } = await cliente
+if (perfilError) {
+  console.error("Error consultando perfil:", perfilError);
+  bienvenida.textContent =
+    "No se ha podido consultar tu perfil. Inténtalo de nuevo.";
+  return;
+}
+
+if (!perfil) {
+
+  const { error: crearPerfilError } = await cliente
     .from("profiles")
-    .select("full_name")
-    .eq("id", usuario.id)
-    .maybeSingle();
+    .insert({
+      id: usuario.id,
+      full_name: nombre
+    });
 
-
-  if (!perfilError && perfil?.full_name) {
-
-    nombre =
-      perfil.full_name;
-
+  if (crearPerfilError) {
+    console.error("Error creando perfil:", crearPerfilError);
+    bienvenida.textContent =
+      "No se ha podido crear tu perfil. Inténtalo de nuevo.";
+    return;
   }
+
+} else if (perfil.full_name?.trim()) {
+
+  nombre = perfil.full_name.trim();
+
+}
 
 
   bienvenida.textContent =
